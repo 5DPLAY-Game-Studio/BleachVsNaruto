@@ -227,20 +227,20 @@ public class SelectIndexUIGroup extends Sprite {
     }
 
     private static function sortFighters(a:SelectedFighterUI, b:SelectedFighterUI):int {
-        var ai:int = a.getFighterIndex();
-        var bi:int = b.getFighterIndex();
+        var ai:int     = a.getFighterIndex();
+        var bIndex:int = b.getFighterIndex();
 
         if (ai == -1) {
             ai = 10;
         }
-        if (bi == -1) {
-            bi = 10;
+        if (bIndex == -1) {
+            bIndex = 10;
         }
 
-        if (ai > bi) {
+        if (ai > bIndex) {
             return 1;
         }
-        else if (ai < bi) {
+        else if (ai < bIndex) {
             return -1;
         }
         return 0;
