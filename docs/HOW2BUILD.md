@@ -92,13 +92,21 @@ Code IDE 是可选项，其仅为您提供更好的开发体验，并非编译�
 
 ### Intellij IDEA
 
-- 单击 ***构建(B) -> 构建项目(P)*** 选项或按下 ***Ctrl + F9*** 快捷键以快速构建工程
+- 单击 ***构建(B) -> 构建项目(P)*** 选项或按下 ***Ctrl + F9*** 快捷键以快速构建工程。
+
+### Visual Studio Code
+
+- 单击 ***终端(R) -> 运行生成任务...*** 选项或按下 ***Ctrl + Shift + B*** 快捷键以快速构建工程。
 
 ## 调试项目
 
 ### Intellij IDEA
 
-- 单击 ***运行(U) -> 调试...*** 选项或按下 ***Alt + Shift + F9*** 快捷键，在弹出的 ***调试*** 菜单中选择 ***SHELL_Dev FighterTester***，编译完成片刻后将执行编译结果
+- 单击 ***运行(U) -> 调试...*** 选项或按下 ***Alt + Shift + F9*** 快捷键，在弹出的 ***调试*** 菜单中选择 ***SHELL_Dev***，编译完成片刻后将执行调试功能。
+
+### Visual Studio Code
+
+- 单击 ***运行(R) -> 启动调试*** 选项或按下 ***F5*** 快捷键，默认将编译 ***SHELL_Dev*** 模块，编译完成片刻后将执行调试功能。
 
 [Intellij IDEA 2024.2.6]: https://download.jetbrains.com/idea/ideaIU-2024.2.6.exe
 [flex4.16.1-air51.0.1.1]: https://github.com/5DPLAY-Game-Studio/BleachVsNaruto_FlexSDK/releases/download/flex4.16.1-air51.0.1.1/flex4.16.1-air51.0.1.1.rar
