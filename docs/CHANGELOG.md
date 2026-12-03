@@ -2,6 +2,54 @@
 
 本项目的所有重要变更都将会记录在此文件中。
 
+## [3.7.0.0.12032026_alpha] - 2026-12-03
+
+### 新增
+
+- BaseGameSprite 增加血量比例 getter 并替换等价表达式。
+- GameLogger 按级别与分类输出统一行格式。
+- 为命令行构建增加 SHELL_Mob 的编译与 APK 发布。
+- 增加角色调用主程序接口中转层，用于兼容旧版实现方案。
+- 增加辅助调用主程序接口中转层，用于兼容旧版实现方案。
+
+### 更改
+
+- 重构 confirm inputter mission selector JoyStick Keyboard rocker ScreenRotator 等拼写错误问题。
+- 镜头坐标按像素提交 scrollRect，避免缓动每帧重绘场景。
+- 输入查询直接调用接口方法，去掉 rest 与 apply 的每帧分配。
+- 按类名缓存 effect.swf 声音，避免每次受击新建 Sound 。
+- 相同 className 共用特效帧位图，并释放比较产生的临时位图。
+- 将 KO 的暂停、镜头和慢放收到结束控制器。
+- 抽出三处当前攻击判定收集到 HitAreaUtil 。
+- 抽出朝向矩形换算到 HitAreaUtil.toWorldRect 。
+- 抽出按名取判定包围盒到 HitAreaUtil.getCheckHitRect 。
+- 抽出帧判定扫描到 HitAreaUtil.findHitArea 。
+- 抽出返回主菜单确认框到 GameUI.confirmBackMenu 。
+- 抽出三段气槽缩放到 QiBarScale 。
+- 血条比例改用 KyoMath.fixRange 限制范围。
+- 停止子影片改为调用 KyoDisplayUtils.stopAllMovieClips 。
+- 业务代码裸 trace 改为带分类日志。
+- 重构 option default arcade fadeIn fadeOut dragging Logger device specialSkill initSpecialEffect hitting defense isDefenseing empty 等拼写错误问题。
+- 重构 BigmapCloud volume hitter enemy enemies action loadSuccess folder applyG getCurrentSelects toggleChildren continuing destroy isFirstRun unused 等拼写错误问题。
+- 语言包改为扁平键，并让日志文案对齐 GameLogger 。
+- 画质档位 GameQuality 迁入共享模块。
+- 输入槽位 GameInputType 迁入共享模块。
+- 界面 SWF 改为从 assets/ui 载入当前域，不再嵌入 SwfLib 。
+- 界面图片改为从 assets/ui/bitmap 外部加载，去掉 Embed 。
+- 界面音效改为从 assets/sounds 按类名加载，不再引用 sound.swc 。
+- 重构 banKai _accelerometer loadSuccess successBack InsideBar InsideFzBar 等拼写错误问题。
+
+### 修复
+
+- 修复在特殊目录下（如带空格，特殊符号 '&' 等），编译和构建失败的问题。
+- 字体每次登记都写回字距，避免偶发菜单英文变疏。
+- 修复调试面板在主窗拖动过程中跟随移动失效的 BUG 。
+- 发布根路径改为 UTF-8，避免 FLfile 截成盘符后扫完整盘。
+
+### 移除
+
+- 移除不再使用的 assets 目录。
+
 ## [3.7.0.0.10292026_alpha] - 2026-10-29
 
 ### 新增
@@ -417,6 +465,7 @@
 - [#1] 修复在执行构建前的资源清理时，5DPLAY_TOOLS 提供的 SyncAssets 工具只清理了 pc 通道的资源
 - [#2] 修复BUG: 不存在无双模式时，声音被意外唤醒
 
+[3.7.0.0.12032026_alpha]: https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/compare/3.7.0.0.10292026_alpha...3.7.0.0.12032026_alpha
 [3.7.0.0.10292026_alpha]: https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/compare/3.7.0.0.08312026_alpha...3.7.0.0.10292026_alpha
 [3.7.0.0.08312026_alpha]: https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/compare/3.7.0.0.08112026_alpha...3.7.0.0.08312026_alpha
 [3.7.0.0.08112026_alpha]: https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/compare/3.7.0.0.07232026_alpha...3.7.0.0.08112026_alpha
