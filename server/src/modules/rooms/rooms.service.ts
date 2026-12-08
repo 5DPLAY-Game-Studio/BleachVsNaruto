@@ -1,10 +1,11 @@
-import { HttpStatus, Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable, Optional } from '@nestjs/common';
 import * as argon2 from 'argon2';
 import { randomBytes, randomUUID } from 'crypto';
 import { AuthenticatedGuest } from '../../common/decorators/current-guest.decorator';
 import { ErrorCode } from '../../common/enums/error-code.enum';
 import { AppException } from '../../common/exceptions/app.exception';
 import { MatchHistoryService } from '../match-history/match-history.service';
+import { PresenceService } from '../presence/presence.service';
 import { CreateRoomDto } from './dto/create-room.dto';
 import { RoomsRepository } from './rooms.repository';
 import {
@@ -20,6 +21,7 @@ export class RoomsService {
   constructor(
     private readonly repository: RoomsRepository,
     private readonly matchHistory: MatchHistoryService,
+    @Optional() private readonly presence?: PresenceService,
   ) {}
 
   async listRooms(): Promise<{ items: PublicRoomDto[] }> {
@@ -182,7 +184,13 @@ export class RoomsService {
       });
     }
 
-    return toPublicRoom(result.room);
+    const publicRoom = toPublicRoom(result.room);
+    this.presence?.broadcastRoom(
+      publicRoom.roomId,
+      'room:updated',
+      { room: publicRoom },
+    );
+    return publicRoom;
   }
 
   async leaveRoom(
@@ -319,8 +327,26 @@ export class RoomsService {
       });
     }
 
+    const publicRoom = toPublicRoom(result.room);
+    if (this.presence) {
+      for (const p of result.room.players) {
+        if (p.guestId) {
+          this.presence.bindMatch(p.guestId, match.id);
+        }
+      }
+      this.presence.broadcastRoom(
+        publicRoom.roomId,
+        'battle:starting',
+        {
+          matchId: match.id,
+          room: publicRoom,
+        },
+        { matchId: match.id },
+      );
+    }
+
     return {
-      room: toPublicRoom(result.room),
+      room: publicRoom,
       matchId: match.id,
     };
   }
