@@ -1,8 +1,9 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
 import { randomBytes } from 'crypto';
 import { RedisService } from '../../infrastructure/redis/redis.service';
 import { WsEnvelope } from '../../infrastructure/websocket/ws-protocol';
 import { MatchHistoryService } from '../match-history/match-history.service';
+import { MetricsService } from '../metrics/metrics.service';
 import { ActiveClientSession, PresenceService } from '../presence/presence.service';
 import { RoomsRepository } from '../rooms/rooms.repository';
 import { RoomsService } from '../rooms/rooms.service';
@@ -33,6 +34,7 @@ export class BattleService implements OnModuleInit {
     private readonly presence: PresenceService,
     private readonly matchHistory: MatchHistoryService,
     private readonly redis: RedisService,
+    @Optional() private readonly promMetrics?: MetricsService,
   ) {}
 
   onModuleInit(): void {
@@ -70,6 +72,7 @@ export class BattleService implements OnModuleInit {
     });
 
     this.sessions.set(matchId, state);
+    this.promMetrics?.activeBattles.set(this.sessions.size);
     await this.saveStateToRedis(state);
 
     const publicState = toPublicBattleState(state);
@@ -229,11 +232,14 @@ export class BattleService implements OnModuleInit {
     state: BattleSessionState,
     env: WsEnvelope,
   ): void {
+    const startNs = process.hrtime.bigint();
     const p = env.payload ?? {};
     const tick = typeof p.tick === 'number' ? p.tick : -1;
     const inputMask = typeof p.inputMask === 'number' ? p.inputMask : -1;
 
     const res = this.engine.submitInput(state, client.guestId, tick, inputMask);
+    const elapsedMs = Number(process.hrtime.bigint() - startNs) / 1e6;
+    this.promMetrics?.battleTickProcessingMs.observe(elapsedMs);
     if (!res.ok) {
       this.sendError(client.guestId, res.code, res.message, env.eventId);
       return;
@@ -459,6 +465,8 @@ export class BattleService implements OnModuleInit {
     }
 
     this.sessions.delete(state.matchId);
+    this.promMetrics?.activeBattles.set(this.sessions.size);
+    this.promMetrics?.matchesCompleted.inc({ outcome });
   }
 
   private async saveStateToRedis(state: BattleSessionState): Promise<void> {

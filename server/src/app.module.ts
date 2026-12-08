@@ -8,6 +8,7 @@ import { BattleModule } from './modules/battle/battle.module';
 import { GuestModule } from './modules/guest/guest.module';
 import { HealthModule } from './modules/health/health.module';
 import { MatchHistoryModule } from './modules/match-history/match-history.module';
+import { MetricsModule } from './modules/metrics/metrics.module';
 import { NetworkModule } from './modules/network/network.module';
 import { PresenceModule } from './modules/presence/presence.module';
 import { RoomsModule } from './modules/rooms/rooms.module';
@@ -23,6 +24,7 @@ import { RoomsModule } from './modules/rooms/rooms.module';
     RedisModule,
     PresenceModule,
     NetworkModule,
+    MetricsModule,
     GuestModule,
     MatchHistoryModule,
     RoomsModule,

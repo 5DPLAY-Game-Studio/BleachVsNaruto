@@ -1,4 +1,4 @@
-import { Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Logger, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import {
   OnGatewayConnection,
   OnGatewayDisconnect,
@@ -16,6 +16,7 @@ import {
   WsEnvelope,
 } from '../../infrastructure/websocket/ws-protocol';
 import { GuestService } from '../guest/guest.service';
+import { MetricsService } from '../metrics/metrics.service';
 import { HeartbeatService } from '../network/heartbeat.service';
 import { NetworkMetricsService } from '../network/network-metrics.service';
 import { ActiveClientSession, PresenceService } from '../presence/presence.service';
@@ -54,6 +55,7 @@ export class BattleGateway
     private readonly presence: PresenceService,
     private readonly metrics: NetworkMetricsService,
     private readonly heartbeat: HeartbeatService,
+    @Optional() private readonly promMetrics?: MetricsService,
   ) {}
 
   registerBattleHandler(
@@ -152,6 +154,7 @@ export class BattleGateway
       client,
     );
     this.metrics.init(guest.id);
+    this.promMetrics?.activeWsConnections.set(this.presence.getAllOnline().length);
 
     client.on('message', (raw: RawData) => {
       void this.onRawMessage(client, raw);
@@ -186,6 +189,8 @@ export class BattleGateway
     if (!disconnected) return;
 
     this.metrics.remove(disconnected.guestId);
+    this.promMetrics?.activeWsConnections.set(this.presence.getAllOnline().length);
+    this.promMetrics?.wsDisconnects.inc({ reason: 'SOCKET_CLOSED' });
     this.logger.warn({
       event: 'PLAYER_DISCONNECTED',
       playerId: disconnected.guestId,
@@ -430,6 +435,9 @@ export class BattleGateway
       reportedRttMs,
       clientFps,
     });
+    if (reportedRttMs !== undefined) {
+      this.promMetrics?.playerRttMs.observe(snap.rttMs);
+    }
 
     this.presence.sendToGuest(session.guestId, 'network:pong', {
       clientSentAt,
@@ -478,6 +486,7 @@ export class BattleGateway
 
     await this.presence.subscribeRoom(session.guestId, room.id);
     this.presence.bindMatch(session.guestId, room.matchId);
+    this.promMetrics?.reconnectSuccess.inc();
 
     const lastAckTick =
       typeof env?.payload?.lastAckTick === 'number'
