@@ -18,11 +18,21 @@ const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 @Injectable()
 export class RoomsService {
+  private matchStartListener:
+    | ((room: RoomDomainModel, matchId: string) => Promise<void> | void)
+    | null = null;
+
   constructor(
     private readonly repository: RoomsRepository,
     private readonly matchHistory: MatchHistoryService,
     @Optional() private readonly presence?: PresenceService,
   ) {}
+
+  registerMatchStartListener(
+    listener: (room: RoomDomainModel, matchId: string) => Promise<void> | void,
+  ): void {
+    this.matchStartListener = listener;
+  }
 
   async listRooms(): Promise<{ items: PublicRoomDto[] }> {
     const rooms = await this.repository.listActive();
@@ -343,6 +353,10 @@ export class RoomsService {
         },
         { matchId: match.id },
       );
+    }
+
+    if (this.matchStartListener) {
+      await this.matchStartListener(result.room, match.id);
     }
 
     return {

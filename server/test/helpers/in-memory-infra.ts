@@ -271,6 +271,30 @@ export class InMemoryPrismaService {
     return { status: 'up' as const, latencyMs: 1 };
   }
 
+  async $transaction<T>(fn: (tx: InMemoryPrismaService) => Promise<T>): Promise<T> {
+    return fn(this);
+  }
+
+  matchPlayer = {
+    update: async ({
+      where,
+      data,
+    }: {
+      where: { matchId_guestId: { matchId: string; guestId: string } };
+      data: { result?: string; characterId?: string };
+    }) => {
+      const mp = this.matchPlayers.find(
+        (x) =>
+          x.matchId === where.matchId_guestId.matchId &&
+          x.guestId === where.matchId_guestId.guestId,
+      );
+      if (!mp) throw new Error('MatchPlayer not found');
+      if (data.result !== undefined) mp.result = data.result;
+      if (data.characterId !== undefined) mp.characterId = data.characterId;
+      return mp;
+    },
+  };
+
   guest = {
     create: async ({ data }: { data: { displayName: string; guestTokenHash: string; lastSeenAt?: Date } }) => {
       const row: StoredGuest = {
@@ -329,6 +353,20 @@ export class InMemoryPrismaService {
     findUnique: async ({ where }: { where: { id: string } }) => {
       const row = this.matches.get(where.id);
       return row ? this.hydrateMatch(row) : null;
+    },
+    update: async ({
+      where,
+      data,
+    }: {
+      where: { id: string };
+      data: { status?: string; winnerId?: string | null; endedAt?: Date };
+    }) => {
+      const row = this.matches.get(where.id);
+      if (!row) throw new Error('Match not found');
+      if (data.status !== undefined) row.status = data.status;
+      if (data.winnerId !== undefined) row.winnerId = data.winnerId;
+      if (data.endedAt !== undefined) row.endedAt = data.endedAt;
+      return this.hydrateMatch(row);
     },
     findMany: async ({
       where,

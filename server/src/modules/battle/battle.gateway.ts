@@ -44,6 +44,9 @@ export class BattleGateway
         matchId: string | null;
       }) => Promise<void> | void)
     | null = null;
+  private battleResumeProvider:
+    | ((matchId: string, lastAckTick?: number) => unknown)
+    | null = null;
 
   constructor(
     private readonly guestService: GuestService,
@@ -60,9 +63,11 @@ export class BattleGateway
       roomId: string | null;
       matchId: string | null;
     }) => Promise<void> | void,
+    onResumeSnapshot?: (matchId: string, lastAckTick?: number) => unknown,
   ): void {
     this.battleEventHandler = onEvent;
     this.battleGraceExpiredHandler = onGraceExpired ?? null;
+    this.battleResumeProvider = onResumeSnapshot ?? null;
   }
 
   onModuleInit(): void {
@@ -276,7 +281,7 @@ export class BattleGateway
         this.handleHeartbeat(session, env);
         break;
       case 'session:resume':
-        await this.handleSessionResume(session);
+        await this.handleSessionResume(session, env);
         break;
       default:
         if (env.type.startsWith('battle:') && this.battleEventHandler) {
@@ -438,7 +443,10 @@ export class BattleGateway
     });
   }
 
-  private async handleSessionResume(session: ActiveClientSession): Promise<void> {
+  private async handleSessionResume(
+    session: ActiveClientSession,
+    env?: WsEnvelope,
+  ): Promise<void> {
     const grace = this.presence.consumeReconnectGrace(session.guestId);
     const targetRoomId = grace?.roomId ?? session.roomId;
 
@@ -447,6 +455,7 @@ export class BattleGateway
         restored: false,
         room: null,
         matchId: null,
+        battle: null,
         missedEvents: [],
         serverTime: Date.now(),
       });
@@ -460,6 +469,7 @@ export class BattleGateway
         restored: false,
         room: null,
         matchId: null,
+        battle: null,
         missedEvents: [],
         serverTime: Date.now(),
       });
@@ -469,11 +479,21 @@ export class BattleGateway
     await this.presence.subscribeRoom(session.guestId, room.id);
     this.presence.bindMatch(session.guestId, room.matchId);
 
+    const lastAckTick =
+      typeof env?.payload?.lastAckTick === 'number'
+        ? env.payload.lastAckTick
+        : undefined;
+    const battleSnapshot =
+      room.matchId && this.battleResumeProvider
+        ? this.battleResumeProvider(room.matchId, lastAckTick)
+        : null;
+
     const publicRoom = toPublicRoom(room);
     this.presence.sendToGuest(session.guestId, 'session:restored', {
       restored: true,
       room: publicRoom,
       matchId: room.matchId,
+      battle: battleSnapshot,
       missedEvents: grace?.missedEvents ?? [],
       serverTime: Date.now(),
     });
