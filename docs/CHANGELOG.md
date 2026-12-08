@@ -1,469 +1,469 @@
-# 更新日志
+# Changelog
 
-本项目的所有重要变更都将会记录在此文件中。
+All notable changes to this project are documented in this file.
 
 ## [3.7.0.0.12032026_alpha] - 2026-12-03
 
-### 新增
+### Added
 
-- BaseGameSprite 增加血量比例 getter 并替换等价表达式。
-- GameLogger 按级别与分类输出统一行格式。
-- 为命令行构建增加 SHELL_Mob 的编译与 APK 发布。
-- 增加角色调用主程序接口中转层，用于兼容旧版实现方案。
-- 增加辅助调用主程序接口中转层，用于兼容旧版实现方案。
+- Added HP ratio getter to `BaseGameSprite` and replaced equivalent expressions.
+- Added unified line formatting by level and category in `GameLogger`.
+- Added `SHELL_Mob` compilation and APK packaging to the command-line build script.
+- Added fighter-to-host API bridge layer for backwards compatibility with legacy implementations.
+- Added assister-to-host API bridge layer for backwards compatibility with legacy implementations.
 
-### 更改
+### Changed
 
-- 重构 confirm inputter mission selector JoyStick Keyboard rocker ScreenRotator 等拼写错误问题。
-- 镜头坐标按像素提交 scrollRect，避免缓动每帧重绘场景。
-- 输入查询直接调用接口方法，去掉 rest 与 apply 的每帧分配。
-- 按类名缓存 effect.swf 声音，避免每次受击新建 Sound 。
-- 相同 className 共用特效帧位图，并释放比较产生的临时位图。
-- 将 KO 的暂停、镜头和慢放收到结束控制器。
-- 抽出三处当前攻击判定收集到 HitAreaUtil 。
-- 抽出朝向矩形换算到 HitAreaUtil.toWorldRect 。
-- 抽出按名取判定包围盒到 HitAreaUtil.getCheckHitRect 。
-- 抽出帧判定扫描到 HitAreaUtil.findHitArea 。
-- 抽出返回主菜单确认框到 GameUI.confirmBackMenu 。
-- 抽出三段气槽缩放到 QiBarScale 。
-- 血条比例改用 KyoMath.fixRange 限制范围。
-- 停止子影片改为调用 KyoDisplayUtils.stopAllMovieClips 。
-- 业务代码裸 trace 改为带分类日志。
-- 重构 option default arcade fadeIn fadeOut dragging Logger device specialSkill initSpecialEffect hitting defense isDefenseing empty 等拼写错误问题。
-- 重构 BigmapCloud volume hitter enemy enemies action loadSuccess folder applyG getCurrentSelects toggleChildren continuing destroy isFirstRun unused 等拼写错误问题。
-- 语言包改为扁平键，并让日志文案对齐 GameLogger 。
-- 画质档位 GameQuality 迁入共享模块。
-- 输入槽位 GameInputType 迁入共享模块。
-- 界面 SWF 改为从 assets/ui 载入当前域，不再嵌入 SwfLib 。
-- 界面图片改为从 assets/ui/bitmap 外部加载，去掉 Embed 。
-- 界面音效改为从 assets/sounds 按类名加载，不再引用 sound.swc 。
-- 重构 banKai _accelerometer loadSuccess successBack InsideBar InsideFzBar 等拼写错误问题。
+- Fixed spelling/naming issues across `confirm`, `inputter`, `mission`, `selector`, `JoyStick`, `Keyboard`, `rocker`, `ScreenRotator`, etc.
+- Snapped camera coordinates to integer pixels when applying `scrollRect` to avoid redrawing the scene every frame during tweening.
+- Called input query interface methods directly, eliminating per-frame `rest` and `apply` allocations.
+- Cached `effect.swf` sounds by class name to avoid instantiating a new `Sound` on every hit.
+- Shared effect frame bitmaps for identical `className` entries and disposed temporary comparison bitmaps.
+- Consolidated KO pause, camera, and slow-motion handling into the end controller.
+- Extracted three active attack hitbox collection paths into `HitAreaUtil`.
+- Extracted facing-aware rectangle conversion into `HitAreaUtil.toWorldRect`.
+- Extracted named hitbox bounds lookup into `HitAreaUtil.getCheckHitRect`.
+- Extracted frame hitbox scanning into `HitAreaUtil.findHitArea`.
+- Extracted back-to-main-menu confirmation dialog into `GameUI.confirmBackMenu`.
+- Extracted three-segment Qi bar scaling into `QiBarScale`.
+- Replaced manual HP bar ratio clamping with `KyoMath.fixRange`.
+- Replaced child MovieClip stopping loops with `KyoDisplayUtils.stopAllMovieClips`.
+- Replaced raw `trace` calls in business logic with categorized logging.
+- Fixed spelling/naming issues across `option`, `default`, `arcade`, `fadeIn`, `fadeOut`, `dragging`, `Logger`, `device`, `specialSkill`, `initSpecialEffect`, `hitting`, `defense`, `isDefenseing`, `empty`, etc.
+- Fixed spelling/naming issues across `BigmapCloud`, `volume`, `hitter`, `enemy`, `enemies`, `action`, `loadSuccess`, `folder`, `applyG`, `getCurrentSelects`, `toggleChildren`, `continuing`, `destroy`, `isFirstRun`, `unused`, etc.
+- Migrated language packs to flat keys and aligned log message keys with `GameLogger`.
+- Moved `GameQuality` quality presets into `CORE_Shared`.
+- Moved `GameInputType` input slots into `CORE_Shared`.
+- Loaded UI SWFs dynamically from `assets/ui` into the current domain instead of embedding them in `SwfLib`.
+- Loaded UI bitmaps externally from `assets/ui/bitmap`, removing `[Embed]` references.
+- Loaded UI sound effects dynamically from `assets/sounds` by class name instead of referencing `sound.swc`.
+- Fixed spelling/naming issues across `banKai`, `_accelerometer`, `loadSuccess`, `successBack`, `InsideBar`, `InsideFzBar`, etc.
 
-### 修复
+### Fixed
 
-- 修复在特殊目录下（如带空格，特殊符号 '&' 等），编译和构建失败的问题。
-- 字体每次登记都写回字距，避免偶发菜单英文变疏。
-- 修复调试面板在主窗拖动过程中跟随移动失效的 BUG 。
-- 发布根路径改为 UTF-8，避免 FLfile 截成盘符后扫完整盘。
+- Fixed compilation and build failures in paths containing spaces or special characters (such as `&`).
+- Re-applied letter spacing on every font registration to prevent intermittent wide spacing in English menus.
+- Fixed a bug where the debug panel stopped following the main window while dragging.
+- Wrote the publish root path file in UTF-8 to prevent `FLfile` from truncating to a drive letter and scanning the entire disk.
 
-### 移除
+### Removed
 
-- 移除不再使用的 assets 目录。
+- Removed the unused `assets` directory.
 
 ## [3.7.0.0.10292026_alpha] - 2026-10-29
 
-### 新增
+### Added
 
-- 增加 Bullet 的 onHit 参数，支持延迟调用关联方法。
+- Added `onHit` parameter to `Bullet` to support deferred callback invocation.
 
-### 更改
+### Changed
 
-- 重构 select.xml 文件为 select.json 文件。
-- 重构角色包架构，将集中的 fighter 解构减弱拆解为小包模式。
-- 优化多语言加载字体流程，且增加多语言加载失败或无对应键值时使用 zh_CN 作为兜底显示。
-- 优化加强了游戏 MVC 设计模式。
+- Migrated `select.xml` to `select.json`.
+- Refactored the character pack architecture, splitting the monolithic fighter registry into modular per-character packs.
+- Improved multilingual font loading flow and added `zh-CN` fallback when a locale fails to load or lacks a key.
+- Strengthened the game's MVC architecture.
 
-### 修复
+### Fixed
 
-- 修复在高于等于 2024.2 版本的 IDEA 中，进行调试时输出乱码的错误。
+- Fixed garbled debug output in IntelliJ IDEA 2024.2 and newer.
 
-### 移除
+### Removed
 
-- 移除废弃的 salect.xml 文件及其职责。
-- 移除重复的 cancel.png 素材及其引用。
+- Removed deprecated `salect.xml` and its associated handling.
+- Removed duplicate `cancel.png` asset and its references.
 
 ## [3.7.0.0.08312026_alpha] - 2026-08-31
 
-### 新增
+### Added
 
-- 增加选取游戏 Sprite 实体并展开详细属性（可修改、锁定）的功能。
-- 增加练习模式中展示输入按键历史的功能。
+- Added picking game `Sprite` entities to inspect, edit, and lock detailed properties.
+- Added input key history display in Training mode.
 
-### 更改
+### Changed
 
-- 重构优化多处性能问题。
-- 优化语言选择页面卡顿问题。
-- 迁移合并多处冗余设计。
+- Refactored and optimized multiple performance bottlenecks.
+- Reduced stuttering on the language selection screen.
+- Consolidated and merged redundant designs.
 
-### 修复
+### Fixed
 
-- 强化修复加载界面偶现加载失败后，计数器仍自增 1 的 BUG。
-- 修复所有错误的 **initialize** 拼写。
-- 修复偶现的初始化加载字体失败。
+- Hardened fix for an intermittent bug where the loading screen counter incremented by 1 after a load failure.
+- Fixed all misspellings of **initialize**.
+- Fixed intermittent font loading failure during initialization.
 
 ## [3.7.0.0.08112026_alpha] - 2026-08-11
 
-### 新增
+### Added
 
-- 新增 AsDoc 构建脚本 `asdoc.bat`。
-- 新增完善的 *$effect_ctrler* 组件。
+- Added ASDoc build script `asdoc.bat`.
+- Added complete `$effect_ctrler` components.
 
-### 更改
+### Changed
 
-- 更新所有错误的 **destory** 拼写到 **destroy**。
-- 更新优化残影与发光效果的缓存实现。
-- 更新优化库方法，减少重复项，必要的进行委托，并将可抽离的方法抽离成独立工具类，可合并的合并到 **LIB_KyoLib** 模块。
+- Fixed all misspellings of **destory** to **destroy**.
+- Optimized caching for afterimage and glow effects.
+- Cleaned up library methods to reduce duplication, delegate where appropriate, extract reusable utilities, and consolidate shared helpers into `LIB_KyoLib`.
 
-### 修复
+### Fixed
 
-- 修正 **LIB_KyoLib** 模块错误的 公开 API 拼写。
+- Fixed misspelled public APIs in `LIB_KyoLib`.
 
-### 移除
+### Removed
 
-- 移除所有的 INCLUDE 实现。
-- 移除 *GetElement* 与 *SetElement* 全局函数。
-- 移除所有静态纯工具类的构造方法。
+- Removed all `INCLUDE` implementations.
+- Removed `GetElement` and `SetElement` global functions.
+- Removed constructors from all purely static utility classes.
 
 ## [3.7.0.0.07232026_alpha] - 2026-07-23
 
-### 新增
+### Added
 
-- 新增命令行构建脚本 `build.bat` 与命令行发布脚本 `publish.bat`。
+- Added command-line build script `build.bat` and publish script `publish.bat`.
 
-### 更改
+### Changed
 
-- 独立 LIB_Other 库，作为子模块引入，使其不再与本工程关联，而是单独维护。
-- 更改了新的 FPS 显示，使其支持精确小数显示。
-- 更新 feathersui-openfl 库到 1.3.1 版本。
-- 重构 GithubUtils 类功能。
-- 重构 AGENTS 提示规则，拆分功能，并将其特化为专属 AI 读取应用的配置以加速 AI 阅读理解。
+- Extracted `LIB_Other` as an independent git submodule.
+- Updated FPS display to support decimal precision.
+- Upgraded `feathersui-openfl` to version 1.3.1.
+- Refactored `GithubUtils`.
+- Refactored `AGENTS` rules into modular AI-focused docs for faster AI comprehension.
 
-### 修复
+### Fixed
 
-- 修复加载界面偶现加载失败后，计数器仍自增 1 的 BUG
+- Fixed an intermittent bug where the loading screen counter incremented by 1 after a load failure.
 
 ## [3.7.0.0.05252026_alpha] - 2026-05-25
 
-### 更改
+### Changed
 
-- 重构 RunCheatCode 方法的逻辑实现，抽离与优化关键逻辑。
+- Refactored `RunCheatCode` implementation, extracting and optimizing key logic.
 
-### 修复
+### Fixed
 
-- 修复未对 STAGE 全局变量进行初始化的问题。
-- 修复重新进入主菜单时，偶现无法响应键盘的 BUG。
-- [#13] 修复BUG: 闯关模式失败后的选择是否继续续关页面，聚光灯下的角色消失的问题。
-- 修复BUG: 修复 闯关选人图像未进行重置 的问题，体现在选完小队 3v3 后，进入 1v1 后会在 UI 展示相关界面显示为 1v3，但实际还是 1v1 的问题。
+- Fixed uninitialized global `STAGE` variable.
+- Fixed an intermittent bug where keyboard input stopped responding after returning to the main menu.
+- [#13] Fixed a bug where the spotlighted character disappeared on the arcade continue screen after losing.
+- Fixed a bug where arcade character selection portraits were not reset (selecting 3v3 team mode then switching to 1v1 displayed 1v3 in the UI while running 1v1).
 
 ## [3.7.0.0.05212026_alpha] - 2026-05-21
 
-### 新增
+### Added
 
-- 新增 [AGENTS.md](../AGENTS.md) 文件以帮助 AI 助理理解项目。
+- Added [AGENTS.md](../AGENTS.md) to help AI assistants understand the project.
 
-### 更改
+### Changed
 
-- 重构 Format 方法的实现。
-- 优化 ClassUtils 类中的 continuousAccess 方法实现。
+- Refactored `Format` implementation.
+- Optimized `continuousAccess` in `ClassUtils`.
 
-### 修复
+### Fixed
 
-- 修复与完善 debug_mob 脚本问题。
-- 修复 `tools/script` 下脚本无默认语言问题，现在若未找到匹配语言，默认显示英文。
+- Fixed and improved `debug_mob` script issues.
+- Fixed missing default fallback language in `tools/script` scripts (now defaults to English when no matching locale is found).
 
-### 移除
+### Removed
 
-- 移除手机端检查更新路径。
+- Removed update-check path on mobile.
 
 ## [3.7.0.0.04232026_alpha] - 2026-04-23
 
-### 更改
+### Changed
 
-- 独立 LIB_KyoLib 库，作为子模块引入，使其不再与本工程关联，而是单独维护。
-- 将 SHELL_Dev 模块从 Web 类型转为 Application 类型。Web 类型功能已不再满足当下需求。
+- Extracted `LIB_KyoLib` as an independent git submodule.
+- Converted `SHELL_Dev` from Web target to AIR Application target, as Web no longer meets current needs.
 
 ## [3.7.0.0.01152026_alpha] - 2026-01-15
 
-### 新增
+### Added
 
-- 新增 VSCode 工程支持
-- 新增游戏版本检查
+- Added Visual Studio Code project support.
+- Added game version checking.
 
-### 更改
+### Changed
 
-- 重构 CORE_Shared 模块功能
+- Refactored `CORE_Shared` module functionality.
 
 ## [3.7.0.0.01062026_alpha] - 2026-01-06
 
-### 更改
+### Changed
 
-- 重构资源库 SWC 组件的库链接名称
+- Refactored library linkage names for resource SWC components.
 
-### 修复
+### Fixed
 
-- 修复 LIB_KyoLib 库中没有对无声卡驱动设备的处理的 BUG
-- 修复在调试模式下，未启用高级遥测功能造成的测试卡顿，现已启用
+- Fixed a bug in `LIB_KyoLib` when running on devices without audio drivers.
+- Fixed test stuttering in debug mode caused by disabled advanced telemetry (now enabled).
 
 ## [3.7.0.0.08242025_alpha] - 2025-08-24
 
-### 更改
+### Changed
 
-- 更新库 [as3corelib](https://github.com/mikechambers/as3corelib/tree/24c6c16aecbf0d8fcc043ae671e689b0d4b4c559) 到最新版本
+- Updated [as3corelib](https://github.com/mikechambers/as3corelib/tree/24c6c16aecbf0d8fcc043ae671e689b0d4b4c559) to the latest version.
 
-### 修复
+### Fixed
 
-- 修复误删除的条件判断逻辑，导致 P2 玩家始终变色
+- Fixed an accidentally deleted condition that caused Player 2 to always be recolored.
 
-### 移除
+### Removed
 
-- 移除 FlashBuilder 工程支持，现仅支持使用 IntelliJ IDEA 进行编译
+- Removed FlashBuilder project support; builds now target IntelliJ IDEA (and later VS Code / CLI).
 
 ## [3.7.0.0.07062025_alpha] - 2025-07-06
 
-### 新增
+### Added
 
-- 新增开发调试版左下角新增当前提交哈希
-- 增加哈希文本点击后可复制哈希值功能
-- 类 GameRunFighterGroup 增加 getter currentFighterId，用于获取当前场上角色的 ID
-- 类 GameRunFighterGroup 增加 getter  currentAssisterId，用于获取当前场上辅助的 ID
-- 类 MCUtils 增加方法 changeSpColor，用于更改游戏 Sprite 颜色，默认绿色偏移 -85
-- 类 GameRunDataVO 增加属性 isSameFighter，用于判断当前场景下是否是相同人物
-- 类 GameRunDataVO 增加属性 isSameAssister，用于判断当前场景下是否是相同人物
-- 增加 P2 相同辅助变色逻辑
-- 增加 P2 相同角色下释放独立道具的变色逻辑
-- 增加 P2 相同角色下释放飞行道具的变色逻辑
-- 增加 P2 相同角色下释放跟随效果的变色逻辑
+- Displayed current commit hash in the bottom-left corner of development debug builds.
+- Added click-to-copy support for the commit hash text.
+- Added `currentFighterId` getter to `GameRunFighterGroup` for retrieving the active fighter's ID.
+- Added `currentAssisterId` getter to `GameRunFighterGroup` for retrieving the active assister's ID.
+- Added `changeSpColor` to `MCUtils` for tinting game sprites (default green offset `-85`).
+- Added `isSameFighter` property to `GameRunDataVO` to detect mirror fighter matchups.
+- Added `isSameAssister` property to `GameRunDataVO` to detect mirror assister matchups.
+- Added recoloring logic for P2 mirror assisters.
+- Added recoloring logic for standalone items spawned by P2 mirror fighters.
+- Added recoloring logic for projectiles spawned by P2 mirror fighters.
+- Added recoloring logic for follow effects spawned by P2 mirror fighters.
 
-### 更改
+### Changed
 
-- 忽略调用 stop 方法时产生的 2029 错误
-- 将 FighterMain 的 colorTransform 属性提出到所有 IGameSprite 实例
-- 重构 P2 变色逻辑，增加小队模式下的变色支持
-- 重构变色逻辑，将分散在各处的变色逻辑统一整合到类 MCUtils.autoChangeSpColor 方法中
+- Ignored Error 2029 thrown when calling `stop`.
+- Lifted `colorTransform` from `FighterMain` to all `IGameSprite` instances.
+- Refactored P2 recoloring logic to support Team mode.
+- Consolidated scattered recoloring logic into `MCUtils.autoChangeSpColor`.
 
-### 修复
+### Fixed
 
-- 修复游戏中处于连续震动状态时，强制返回主界面再次开局后，屏幕震动未结束的 BUG
-- 修复死神方角色在释放灵压爆发被动技能的时候，在聚能动画出来后，灵压爆发动画出现前返回主界面，此时再次开局发现灵压爆发动画继续播放的 BUG
-- 修复小队模式闯关胜利后，如果己方第一个人物未被击败，奖励分失效的 BUG
+- Fixed screen shake continuing into a new match if returning to the main menu during continuous camera shake.
+- Fixed Bleach characters' Reiatsu Burst animation continuing into a new match if returning to the main menu between charge and burst animations.
+- Fixed missing team-mode arcade victory bonus points when the player's first fighter was never defeated.
 
 ## [3.7.0.0.07032025_alpha] - 2025-07-03
 
-### 新增
+### Added
 
-- 类 FighterVO 增加属性 hasWarning，用于控制选人时是否显示警告图标提示需要注意
-- 增加使用必杀时，游戏地图会变暗的效果
+- Added `hasWarning` property to `FighterVO` to control warning badge display on character select.
+- Added map darkening effect when activating ultimate skills.
 
-### 更改
+### Changed
 
-- HarmanSDK 由 50.2.4.1 升级到 51.0.1.1
-- 更新默认 UI 界面画质和游戏界面画质为 StageQuality.LOW
+- Upgraded HARMAN AIR SDK from `50.2.4.1` to `51.0.1.1`.
+- Changed default UI and gameplay quality to `StageQuality.LOW`.
 
-### 修复
+### Fixed
 
-- 修复手机模式下，在语言选择页面缺少触屏操作逻辑的 BUG
-- 修复手机模式下设置页面滑动到最底端时坐标计算错误的 BUG
-- 修复调用 addGameSprite/addGameSpriteAt 后，游戏元件出现慢放的 BUG
+- Fixed missing touch controls on the mobile language selection screen.
+- Fixed coordinate calculation bug when scrolling to the bottom of the mobile settings screen.
+- Fixed slow-motion playback bug on sprites added via `addGameSprite` / `addGameSpriteAt`.
 
 ## [3.7.0.0.06302025_alpha] - 2025-06-30
 
-### 新增
+### Added
 
-- 类 HitVO增加 targetApplyG 参数，用于此次伤害命中对手后，控制对手是否受到重力效果
+- Added `targetApplyG` parameter to `HitVO` to control whether gravity applies to the opponent on hit.
 
 ## [3.7.0.0.06122025_alpha] - 2025-06-12
 
-### 新增
+### Added
 
-- 类 HitVO 增加 customEffect 参数，值：{customMcCls: mc_cls, customSndCls: snd_cls, ...}
+- Added `customEffect` parameter to `HitVO` (`{customMcCls: mc_cls, customSndCls: snd_cls, ...}`).
 
 ## [3.7.0.0.05072025_alpha] - 2025-05-07
 
-### 修复
+### Fixed
 
-- 修复 小队模式，选择完辅助后卡住的 BUG
+- Fixed a freeze after selecting an assister in Team mode.
 
 ## [3.7.0.0.04162025_alpha] - 2025-04-16
 
-### 新增
+### Added
 
-- 制作组界面加入对于 GreenHD 的 Grimm 感谢
-- 制作组页面增加当前提交哈希
-- 增加 显示判定面 功能
+- Added special thanks to Grimm of GreenHD in the credits screen.
+- Displayed current commit hash on the credits screen.
+- Added hitbox visualization toggle.
 
-### 修复
+### Fixed
 
-- 修复 是否显示血量开关设置 未在手机版生效的 BUG
-- 修复 是否显示血量开关设置 未在 PC 版生效的 BUG
+- Fixed the "Show HP" toggle not taking effect on Mobile.
+- Fixed the "Show HP" toggle not taking effect on PC.
 
 ## [3.7.0.0.04092025_alpha] - 2025-04-09
 
-### 新增
+### Added
 
-- 设置新增 是否显示血量开关
+- Added "Show HP" toggle in Settings.
 
-### 更改
+### Changed
 
-- 更改设置画质对于实际 PC 端的表现
-- 更新 LIB_Kyo 库的 greensock 版本
+- Updated how quality settings apply on PC.
+- Updated GreenSock library in `LIB_KyoLib`.
 
-### 移除
+### Removed
 
-- 移除默认菜单的更多游戏
+- Removed "More Games" from the default menu.
 
 ## [3.7.0.0.04072025_alpha] - 2025-04-07
 
-### 更改
+### Changed
 
-- 当处于无双模式下时，对话框样式始终为无双样式
+- Always use Musou dialog styling while in Musou mode.
 
-### 修复
+### Fixed
 
-- 修复手机版菜单页面滑动手感
+- Improved swipe/scroll feel on the mobile menu screen.
 
-### 移除
+### Removed
 
-- 移除手机版菜单的更多游戏
+- Removed "More Games" from the mobile menu.
 
 ## [3.7.0.0.03082025_alpha] - 2025-03-08
 
-### 修复
+### Fixed
 
-- 修复手机版制作组页面文字排版问题
-- 修复携带有 ...args 参数的全局函数在互相引用时产生的引用错误
+- Fixed text layout issues on the mobile credits screen.
+- Fixed reference errors when global functions with `...args` parameters referenced each other.
 
 ## [3.7.0.0.03032025_alpha] - 2025-03-03
 
-### 新增
+### Added
 
-- 手机版观战模式
+- Added Spectator mode on Mobile.
 
 ## [3.7.0.0.02122025_alpha] - 2025-02-12
 
-### 新增
+### Added
 
-- 初始化 CORE_Components 模块
+- Initialized `CORE_Components` module.
 
 ## [3.7.0.0.12212024_alpha] - 2024-12-21
 
-### 更改
+### Changed
 
-- 重构功能：当防御时受到破防伤害后，削减耐力从固定 90 点改为 90%
+- Changed guard-break stamina reduction from a fixed 90 points to 90%.
 
-### 修复
+### Fixed
 
-- 修复当处于刚身状态防御时，仍会被攻击破防的问题
+- Fixed being guard-broken while guarding under super armor.
 
 ## [3.7.0.0.12052024_alpha] - 2024-12-05
 
-### 新增
+### Added
 
-- 初始化 SHELL_Mob 模块
+- Initialized `SHELL_Mob` module.
 
 ## [3.7.0.0.11252024_alpha] - 2024-11-25
 
-### 新增
+### Added
 
-- 新增 SHELL_Pc 的 FlashBuilder 工程支持
+- Added FlashBuilder project support for `SHELL_Pc`.
 
-### 修复
+### Fixed
 
-- 修复没有调用所选语言的默认字体的问题
+- Fixed default font for the selected language not being applied.
 
 ## [3.7.0.0.11192024_alpha] - 2024-11-19
 
-### 新增
+### Added
 
-- 新增 取消保存当前设置 功能
+- Added "Cancel/Discard Settings" option.
 
-### 更改
+### Changed
 
-- 更改 SHELL_Pc 默认画质为低画质
+- Changed `SHELL_Pc` default quality to Low.
 
-### 修复
+### Fixed
 
-- 修复遍历字典算法错误导致的类型转换失败问题
-- 修复 ui/fight 文件的变量声明问题
+- Fixed type cast failure caused by a dictionary traversal bug.
+- Fixed variable declaration issues under `ui/fight`.
 
 ## [3.7.0.0.11132024_alpha] - 2024-11-13
 
-### 更改
+### Changed
 
-- 更新制作组名单
-- 重构主菜单选项按钮的排列方式
+- Updated credits roster.
+- Refactored main menu option button layout.
 
-### 修复
+### Fixed
 
-- 修复 AI 不防御辅助的问题（临时解决）
-- 修复 SHELL_Pc 的 无双模式 未在主界面的问题
+- Fixed AI not guarding against assisters (temporary fix).
+- Fixed Musou mode missing from the `SHELL_Pc` main menu.
 
 ## [3.7.0.0.11112024_alpha] - 2024-11-11
 
-### 修复
+### Fixed
 
-- [#3] 修复BUG: 创建AI时，AI等级引用不正确的问题
-- [#4] 修复BUG: 小队模式下，1p选择顺序选择完之前去选2p顺序报空指针异常的问题
+- [#3] Fixed incorrect AI difficulty level reference when creating AI opponents.
+- [#4] Fixed null pointer exception when selecting P2 team order before finishing P1 order in Team mode.
 
 ## [3.7.0.0.10222024_alpha] - 2024-10-22
 
-### 新增
+### Added
 
-- 新增 FlashBuilder 工程支持
-- 新增 观战电脑 模式
+- Added FlashBuilder project support.
+- Added CPU vs CPU Spectator mode.
 
-### 更改
+### Changed
 
-- 重构部分资源格式，从 xml 文件转为 json 文件
-- 更改额外选人框颜色为红色
-- 重构 SHELL_Dev 的测试组件
+- Migrated selected asset configs from XML to JSON.
+- Changed extra character selection frame color to red.
+- Refactored test components in `SHELL_Dev`.
 
 ## [3.7.0.0.10192024_alpha] - 2024-10-19
 
-### 新增
+### Added
 
-- 新增旧版（3.3）以前的版本使用键盘事件相应对话框
+- Restored legacy (pre-3.3) keyboard event support for dialogs.
 
-### 更改
+### Changed
 
-- 重构相关逻辑，梳理一般对话框和特殊（无双）对话框
+- Refactored dialog logic to separate standard dialogs from special (Musou) dialogs.
 
 ## [3.7.0.0.10132024_alpha] - 2024-10-13
 
-### 新增
+### Added
 
-- 游戏语言设置场景
-- 初始化 LIB_PclLib 模块
+- Added game language selection stage.
+- Initialized `LIB_PclLib` module.
 
-### 更改
+### Changed
 
-- 更改游戏加载方式，使其适应新增的语言设置场景
+- Updated game loading flow to support the new language selection stage.
 
-### 修复
+### Fixed
 
-- 修复当在非 MOB 模式下时，会有返回按钮的问题
-- 修复设定字体时，字体效果不生效的问题
+- Fixed back button appearing outside Mobile mode.
+- Fixed font effects not taking effect when setting custom fonts.
 
 ## [3.7.0.0.10062024_alpha] - 2024-10-06
 
-### 更改
+### Changed
 
-- 修改默认操作方式为经典模式
-- 修改默认窗口样式为不全屏
+- Changed default control scheme to Classic mode.
+- Changed default window mode to windowed (non-fullscreen).
 
-### 移除
+### Removed
 
-- 移除健康游戏忠告
+- Removed health gaming advisory screen.
 
 ## [3.7.0.0.10042024_alpha] - 2024-10-04
 
-### 新增
+### Added
 
-- 初始化空工程
-- 初始化 LIB_KyoLib 模块
-- 初始化 CORE_Shared 模块
-- 初始化 CORE_Utils 模块
-- 初始化 CORE_KernelLogic 模块
-- 初始化 SHELL_Pc 模块
-- 初始化 SHELL_Dev 模块
+- Initialized empty project.
+- Initialized `LIB_KyoLib` module.
+- Initialized `CORE_Shared` module.
+- Initialized `CORE_Utils` module.
+- Initialized `CORE_KernelLogic` module.
+- Initialized `SHELL_Pc` module.
+- Initialized `SHELL_Dev` module.
 
-### 更改
+### Changed
 
-- 修改默认画质为低画质
+- Changed default quality to Low.
 
-### 修复
+### Fixed
 
-- [#1] 修复在执行构建前的资源清理时，5DPLAY_TOOLS 提供的 SyncAssets 工具只清理了 pc 通道的资源
-- [#2] 修复BUG: 不存在无双模式时，声音被意外唤醒
+- [#1] Fixed `5DPLAY_TOOLS` `SyncAssets` only cleaning the PC channel during pre-build asset cleanup.
+- [#2] Fixed audio unexpectedly resuming when Musou mode is unavailable.
 
 [3.7.0.0.12032026_alpha]: https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/compare/3.7.0.0.10292026_alpha...3.7.0.0.12032026_alpha
 [3.7.0.0.10292026_alpha]: https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/compare/3.7.0.0.08312026_alpha...3.7.0.0.10292026_alpha

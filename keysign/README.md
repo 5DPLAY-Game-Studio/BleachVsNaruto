@@ -1,7 +1,7 @@
 # keysign <!-- omit in toc -->
 
-本目录存储发布 Release 版本程序所必须的 **签名证书**。
+This directory stores the **signing certificate** required for building release packages.
 
-| 证书名称      | 签名密钥       |
-| -----------  | -----------  |
-| 5dplay.p12   | 123456       |
+| Certificate | Signing Password |
+| ----------- | ---------------- |
+| 5dplay.p12  | 123456           |

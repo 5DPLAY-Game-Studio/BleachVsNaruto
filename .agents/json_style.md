@@ -1,36 +1,36 @@
-# 配置 JSON 格式（AI）
+# Config JSON Style (AI)
 
-何时读：写/改 `shared/assets/assets/config/*.json`（含新建或由 XML 迁移）。  
-范例：`mission.json`、`select.json`、角色包 `meta.json` / `packs.json`。  
-角色包目录与加载约定见 [`packs.md`](packs.md)。语言包格式见 [`i18n.md`](i18n.md)，不套用本文排版细则。
+When to read: creating or editing `shared/assets/assets/config/*.json` (including new configs or XML migrations).
+Examples: `mission.json`, `select.json`, pack `meta.json` / `packs.json`.
+For character/map pack layout and loading rules, see [`packs.md`](packs.md). Language pack format is covered in [`i18n.md`](i18n.md) and does not use these layout rules.
 
 ---
 
 ## MUST
 
-| # | 规则 |
+| # | Rule |
 |---|------|
-| 1 | 缩进 **2 空格**；UTF-8；**CRLF**（`\r\n`）换行；键名数据字段用 **`snake_case`** |
-| 2 | 对象数组用紧凑写法：`"key": [{` … `}, {` … `}]`（`[` 与首 `{` 同行，元素间 `}, {`） |
-| 3 | `[{` 后对象属性相对该键行再缩进 **+4**（见下例；与 `mission` / `map` / `select` 一致） |
-| 4 | 同一对象内键长短不一时，**按 `:` 对齐**（在 `"` 与 `:` 之间补空格） |
-| 5 | 字符串数组（如 `fighter` / `more_fighter` / `says`）**逐项换行** |
-| 6 | 短数值数组可单行：`[-10, 0]` |
-| 7 | 逻辑分组之间空一行（如 `path` 与 `data`、根级大块之间） |
-| 8 | 解析侧用 `initByObject` + `AssetManager.I.loadJSON`；勿再为同配置写 XML 路径 |
-| 9 | 工具生成 JSON 时显式写 CRLF（如 Python `Path.write_text(..., newline='\r\n')`） |
-| 10 | 批量格式化：`python tools/script/py/format_json.py`（默认 `shared/assets/assets/**/*.json`） |
+| 1 | Indentation: **2 spaces**; UTF-8; **CRLF** (`\r\n`) line endings; data field keys in **`snake_case`** |
+| 2 | Compact object arrays: `"key": [{` … `}, {` … `}]` (`[` on same line as first `{`, `}, {` between elements) |
+| 3 | Properties of objects inside `[{` indent **+4** relative to the key line (matches `mission`, `map`, `select`) |
+| 4 | When keys in the same object have different lengths, **align on `:`** (pad spaces between closing `"` and `:`) |
+| 5 | String arrays (such as `fighter`, `more_fighter`, `says`) put **one item per line** |
+| 6 | Short numeric arrays may stay on a single line: `[-10, 0]` |
+| 7 | Put one blank line between logical sections (e.g. between `path` and `data`, or top-level blocks) |
+| 8 | On the parser side, use `initByObject` + `AssetManager.I.loadJSON`; do not add XML fallback paths for migrated configs |
+| 9 | Explicitly write CRLF when generating JSON from scripts (e.g. Python `Path.write_text(..., newline='\r\n')`) |
+| 10 | Batch formatter: `python tools/script/py/format_json.py` (defaults to `shared/assets/assets/**/*.json`) |
 
 ## NEVER
 
-- 标准 `json.dump` 式逐对象全展开：`"key": [\n  {\n    ...\n  },\n  {`（除非整文件本就无对象数组）
-- 键名 `camelCase`（配置数据字段；既有例外如 `hasWarning` 保持不改）
-- 把语言包 `language/*.json` 的键树规则套到玩法配置（或反之）
-- 使用 LF（`\n`）或混合换行；生成/保存须为 CRLF
+- Use stock `json.dump` fully expanded object arrays: `"key": [\n  {\n    ...\n  },\n  {` (unless the file contains no object arrays)
+- Use `camelCase` for config data fields (keep legacy exceptions like `hasWarning` untouched)
+- Apply `language/*.json` key rules to gameplay configs (or vice versa)
+- Save with LF (`\n`) or mixed line endings; always use CRLF
 
 ---
 
-## 排版速查
+## Layout Quick Reference
 
 ```json
 {
@@ -59,25 +59,25 @@
 }
 ```
 
-| 点 | 做法 |
-|----|------|
-| 空槽位 | 允许 `{}`；与邻项同处 `item` 数组，勿删占位 |
-| 可选字段 | 无则省略键（不要写 `null` / 空字符串凑数，除非语义需要） |
-| 路径块 | 资源类配置可有 `"path": { ... }`，再接 `"data": [{ ... }]`（见 `fighter` / `assist` / `map`） |
+| Detail | Convention |
+|--------|------------|
+| Empty slots | `{}` is valid; keep empty placeholders inside `item` arrays |
+| Optional fields | Omit the key when absent (do not pad with `null` or `""` unless semantically required) |
+| Path block | Asset configs may have `"path": { ... }` followed by `"data": [{ ... }]` |
 
 ---
 
-## 加载对照
+## Loading Map
 
-| 配置 | 加载 | 解析 |
-|------|------|------|
+| Config | Loader | Parser |
+|--------|--------|--------|
 | `packs.json` + `packs/**/meta.json` | `PackRegistry` | `FighterModel` / `AssisterModel` / `MapModel` |
 | `select.json` | `loadJSON` | `SelectStageConfigVO.initByObject` |
 | `mission.json` | `loadJSON` | `MissionModel.initByObject` |
 
 ---
 
-## 角色包 `meta.json` / `packs.json`
+## Fighter Pack `meta.json` / `packs.json`
 
 ```json
 {
@@ -89,7 +89,7 @@
   },
   "variants": [{
       "id"         : "ichigo",
-      "name"       : "黑崎·一护",
+      "name"       : "Ichigo Kurosaki",
       "comic_type" : 0,
       "start_frame": 1,
       "faces": {
@@ -124,31 +124,31 @@
 }
 ```
 
-| 点 | 做法 |
-|----|------|
-| `path.face` | 默认 `face/`；`faces.*` 写裸文件名（亦可遗留 `face/xxx.png`） |
-| `file` | 包内 SWF 文件名 |
+| Detail | Convention |
+|--------|------------|
+| `path.face` | Defaults to `face/`; `faces.*` uses bare filenames (legacy `face/xxx.png` still tolerated) |
+| `file` | SWF filename inside the pack |
 | `kind` | `fighter` / `assist` / `map` |
-| 生成总表 | 角色：`path = packs/fighters\|assists/`；地图：`path.map = packs/maps/` |
+| Generated registry | Characters: `path = packs/fighters\|assists/`; Maps: `path.map = packs/maps/` |
 
 ---
 
-## 地图包 `meta.json`
+## Map Pack `meta.json`
 
 ```json
 {
   "pack": "xianshi",
   "kind": "map",
   "id"  : "xianshi",
-  "name": "现世",
+  "name": "Karakura Town",
   "file": "xianshi.swf",
   "img" : "xianshi.png",
   "bgm" : "city.mp3"
 }
 ```
 
-| 点 | 做法 |
-|----|------|
-| `file` | 可省略（如 `random` 无 SWF） |
-| `img` | 选图缩略图；省略则默认 `<id>.png` |
-| `bgm` | 相对全局 `bgm/`；可省略 |
+| Detail | Convention |
+|--------|------------|
+| `file` | Optional (e.g. `random` has no SWF) |
+| `img` | Map-select thumbnail; defaults to `<id>.png` if omitted |
+| `bgm` | Relative to global `bgm/`; optional |

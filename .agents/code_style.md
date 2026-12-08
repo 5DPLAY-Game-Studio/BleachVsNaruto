@@ -1,51 +1,51 @@
-# 代码风格（AI）
+# Code Style (AI)
 
-源：[`.idea/codeStyles/Project.xml`](../.idea/codeStyles/Project.xml)。生成 AS3 代码时**必须**遵守。非给人阅读的冗长说明。
+Source: [`.idea/codeStyles/Project.xml`](../.idea/codeStyles/Project.xml). **Mandatory** when generating or editing AS3 code. Concise ruleset for AI, not a human tutorial.
 
-ASDoc 见 [`comment.md`](comment.md)。
+For ASDoc conventions, see [`comment.md`](comment.md).
 
 ---
 
 ## MUST
 
-| # | 规则 |
+| # | Rule |
 |---|------|
-| 1 | 行分隔符 `CRLF` |
-| 2 | 字符串单引号 `'...'`；语句以 `;` 结尾 |
-| 3 | 行尾 `{`：`package`/`class`/`interface`/方法/`if`/`else`/`while`/`for`/`do`/`try`/`catch`/`finally`/`switch` 的 `{` 均在同行末尾 |
-| 4 | `if`/`while`/`for`/`do-while` **始终**加大括号（即使单行） |
-| 5 | `else`/`catch`/`finally` **单独起一行**（不跟在 `}` 后同行） |
-| 6 | `switch` 内 `case`/`default` **不**相对 `switch` 再缩进 |
-| 7 | 邻近 `var` 按 **`=`** 对齐（不对齐 `:` / 行尾 `;`） |
-| 8 | 对象字面量属性按 **`:`** 对齐 |
-| 9 | 多行方法**形参**按 **`:`** 对齐（书写约定；IDEA 无此项） |
-| 10 | 折行类规则均为 **过长才折**（`*_WRAP=1`）；短内容保持单行 |
-| 11 | `for`：**仅括号内条件过长**才折行；短循环必须单行 |
-| 12 | 折行时：调用/形参/`for` 的 `(` **紧跟**名/`for` 行尾；`)` **单独一行** |
-| 13 | 数组折行：`[` 紧跟赋值行尾；`]` 单独一行 |
-| 14 | 赋值过长折行：`=` 在**下一行开头** |
-| 15 | 链式/二元/三元/extends 多行时对齐续行 |
-| 16 | **写/改完成后复查**：打开已改文件，确认未误加空行（逐行插空、成片 `\n\n`、CRLF 规范化翻倍等）；意图外空行须立刻去掉 |
-| 17 | 非必要临时变量可简化则简化（仅用一次且无助读时内联） |
-| 18 | 具有共通性的代码块之间用**空行**分隔（如：赋值组 / 调用组 / 回调注册） |
-| 19 | 有返回值的 `return` 前加**空行**（同块内仅一条语句的 `return` 除外） |
+| 1 | Line separator: `CRLF` |
+| 2 | Single-quoted strings `'...'`; terminate statements with `;` |
+| 3 | End-of-line `{`: `package`, `class`, `interface`, methods, `if`, `else`, `while`, `for`, `do`, `try`, `catch`, `finally`, `switch` all open `{` at the end of the same line |
+| 4 | `if`, `while`, `for`, `do-while` **always** use braces (even for single-line bodies) |
+| 5 | `else`, `catch`, `finally` start on a **new line** (never on the same line after `}`) |
+| 6 | Inside `switch`, `case` and `default` are **not** indented relative to `switch` |
+| 7 | Adjacent `var` declarations align on **`=`** (do not align `:` or trailing `;`) |
+| 8 | Object literal properties align on **`:`** |
+| 9 | Multiline method **parameters** align on **`:`** (authoring convention; IDEA has no setting for this) |
+| 10 | All wrapping rules are **wrap if long** (`*_WRAP=1`); keep short expressions on one line |
+| 11 | `for`: **only wrap when the header condition is long**; short loops must stay single-line |
+| 12 | When wrapped: `(` of calls/params/`for` stays at the **end of the opening line**; `)` goes on its **own line** |
+| 13 | Wrapped arrays: `[` stays at the end of the assignment line; `]` goes on its own line |
+| 14 | Wrapped assignment: `=` goes at the **start of the next line** |
+| 15 | Align continuation lines for chained calls, binary/ternary ops, and `extends`/`implements` |
+| 16 | **Post-edit check**: reopen edited files and verify no accidental blank lines were introduced (double-spaced lines, `\n\n` runs, CRLF doubling); strip unintended blank lines immediately |
+| 17 | Simplify unnecessary temporary variables (inline if used once and does not aid readability) |
+| 18 | Separate logically related code blocks with a **blank line** (e.g. assignment group / call group / listener setup) |
+| 19 | Add a **blank line** before a `return` with a value (except when `return` is the sole statement in its block) |
 
 ## NEVER
 
-- `"` 字符串（除非强制要求）
-- 左 `{` 单独起一行（Allman）
-- `if (x) stmt;` 无大括号
-- `} else {` / `} catch` / `} finally` 同行
-- 短 `for` 无故拆成多行
-- 调用写成 `foo\n(`（`(` 必须行尾：`foo(`）
-- 改完留下「每行后多一空行」或其它非意图空行（换行规范化、批量替换后尤须查）
+- Double-quoted `"` strings (unless strictly required)
+- Opening `{` on a new line (Allman style)
+- Braceless `if (x) stmt;`
+- `} else {` / `} catch` / `} finally` on the same line
+- Splitting short `for` loops across multiple lines for no reason
+- Putting `(` on a new line (`foo\n(` — must be `foo(`)
+- Leaving extra blank lines after every line or other unintended blank lines after edits or batch replacements
 
 ---
 
-## 模式速查
+## Pattern Quick Reference
 
 ```actionscript
-// 引号/分号/行尾{
+// Quotes / semicolons / end-of-line {
 package p {
 public class C extends Sprite
     implements IDisposable, IUpdatable {
@@ -60,7 +60,7 @@ public class C extends Sprite
 }
 }
 
-// var 按=；对象按:
+// var aligned on = ; object properties aligned on :
 var id:int             = 1;
 var displayName:String = 'naruto';
 var cfg:Object = {
@@ -69,7 +69,7 @@ var cfg:Object = {
     width: 100
 };
 
-// else/catch/finally 换行；case 不缩进
+// else/catch/finally on new line; case unindented
 try {
     load();
 }
@@ -88,7 +88,7 @@ default:
     break;
 }
 
-// 短 for：单行；长 for：才折
+// Short for: single line; long for: wrap
 for (var i:int = 0; i < list.length; i++) {
     process(list[i]);
 }
@@ -100,7 +100,7 @@ for (
     process(team.fighters[slot].comboHistory[i]);
 }
 
-// 过长调用/形参：`(行尾` + 参对齐 + `)独占行`；形参按:
+// Long calls/params: ( at EOL + aligned args + ) on own line; params aligned on :
 fighter.attack(
     target,
     damage,
@@ -113,7 +113,7 @@ public function bind(
 ):void {
 }
 
-// 赋值/运算/三元过长
+// Long assignment / binary / ternary
 var message:String
     = 'load complete: ' + fileName;
 value = left
@@ -123,7 +123,7 @@ label = ready
     ? 'ok'
     : 'wait';
 
-// 链对齐；数组折行
+// Aligned chain; wrapped array
 result = service
     .load(id)
     .then(parse)
@@ -137,25 +137,25 @@ var ids:Array = [
 
 ---
 
-## IDEA 配置键（与约定对应）
+## IDEA Config Keys (Mapped to Conventions)
 
-| 键 | 值 | 含义 |
-|----|-----|------|
+| Key | Value | Meaning |
+|-----|-------|---------|
 | `LINE_SEPARATOR` | CRLF | |
-| `USE_DOUBLE_QUOTES` | false | 单引号 |
+| `USE_DOUBLE_QUOTES` | false | Single quotes |
 | `FORCE_QUOTE_STYlE` / `FORCE_SEMICOLON_STYLE` | true | |
-| `BRACE_STYLE` / `CLASS_BRACE_STYLE` / `METHOD_BRACE_STYLE` | 1 | 行尾 `{` |
-| `IF/WHILE/FOR/DOWHILE_BRACE_FORCE` | 3 | 始终加大括号 |
+| `BRACE_STYLE` / `CLASS_BRACE_STYLE` / `METHOD_BRACE_STYLE` | 1 | End-of-line `{` |
+| `IF/WHILE/FOR/DOWHILE_BRACE_FORCE` | 3 | Always use braces |
 | `ELSE/CATCH/FINALLY_ON_NEW_LINE` | true | |
 | `INDENT_CASE_FROM_SWITCH` | false | |
-| `ALIGN_OBJECT_PROPERTIES` | 1 | 对象按 `:` |
-| `ALIGN_VAR_STATEMENTS` | 2 | var 按 `=` |
-| `ALIGN_MULTILINE_*`（链/调用参/二元/三元/extends/数组表达式） | true | |
-| 各 `*_WRAP` | 1 | 过长才折 |
-| `CALL/METHOD/FOR_*_LPAREN_ON_NEXT_LINE` | false | `(` 行尾 |
-| `CALL/METHOD/FOR_*_RPAREN_ON_NEXT_LINE` | true | `)` 换行 |
-| `ARRAY_INITIALIZER_LBRACE_ON_NEXT_LINE` | false | `[` 行尾 |
-| `ARRAY_INITIALIZER_RBRACE_ON_NEXT_LINE` | true | `]` 换行 |
-| `PLACE_ASSIGNMENT_SIGN_ON_NEXT_LINE` | true | `=` 下行首 |
+| `ALIGN_OBJECT_PROPERTIES` | 1 | Align objects on `:` |
+| `ALIGN_VAR_STATEMENTS` | 2 | Align `var` on `=` |
+| `ALIGN_MULTILINE_*` (chain/call args/binary/ternary/extends/array) | true | |
+| All `*_WRAP` | 1 | Wrap if long |
+| `CALL/METHOD/FOR_*_LPAREN_ON_NEXT_LINE` | false | `(` at EOL |
+| `CALL/METHOD/FOR_*_RPAREN_ON_NEXT_LINE` | true | `)` on new line |
+| `ARRAY_INITIALIZER_LBRACE_ON_NEXT_LINE` | false | `[` at EOL |
+| `ARRAY_INITIALIZER_RBRACE_ON_NEXT_LINE` | true | `]` on new line |
+| `PLACE_ASSIGNMENT_SIGN_ON_NEXT_LINE` | true | `=` on next line start |
 | `REFORMAT_C_STYLE_COMMENTS` / `WRAP_COMMENTS` | true | |
-| （无 IDEA 键）多行形参按 `:` 对齐 | 书写约定 | 生成时必须手写对齐 |
+| (No IDEA key) Align multiline params on `:` | Authoring rule | Must align manually when writing |
