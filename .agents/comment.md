@@ -1,59 +1,59 @@
-# 代码注释规范（AI）
+# Code Comment Specification (AI)
 
-源标准：[ASDoc](https://airsdk.dev/docs/development/asdoc-comments)。生成/补全 AS3 注释时**必须**遵守。正文中文；保留已有 `@author`/`@version` 等。代码格式见 [`code_style.md`](code_style.md)。
+Source standard: [ASDoc](https://airsdk.dev/docs/development/asdoc-comments). **Mandatory** when generating or completing AS3 comments. Write prose in **English**; preserve existing `@author`, `@version`, etc. See [`code_style.md`](code_style.md) for code formatting.
 
-**仅补文档时不改业务逻辑**（不删实现、不清 dead code，除非用户要求）。
+**When only adding documentation, never alter business logic** (do not delete implementations or remove dead code unless explicitly asked).
 
 ---
 
 ## MUST
 
-| # | 规则 |
+| # | Rule |
 |---|------|
-| 1 | public/protected：类、接口、构造、方法、属性、事件 → **完整 ASDoc** |
-| 2 | private 字段 → `/** @private */`（可附一句）；不要求完整 API 文档 |
-| 3 | 结构 = 主描述 + `@` 标签区；主描述在首个行首 `@` 之前结束（`@private` 除外可任意位置） |
-| 4 | 注释紧贴声明正上方；类注释与 `class` 间禁止插 `import` |
-| 5 | 第一句完整概括（摘要用）；第一段无 `<p>`；其后段落用 `<p>...</p>` |
-| 6 | HTML 须 XHTML 成对；行内代码 `<code>`；`<`/`>`/`@` 用实体 `&lt;`/`&gt;`/`&#64;` |
-| 7 | `@param` 名与签名一致、顺序一致；有返回值写 `@return`；会抛错写 `@throws` |
-| 8 | 交叉引用用 `@see`，**不用** `{@link}`；`@see` 参数禁 HTML；勿链私有成员 |
-| 9 | `@example` 代码用 `<listing version="3.0">`，**不用** `<pre>` |
-| 10 | 逻辑简单的方法附简短 `@example` |
-| 11 | getter 写完整文档；setter 仅 `/** @private */` |
-| 12 | 事件：`[Event]` 上方注释 `@eventType Class.CONST`；常量上 `@eventType eventName` |
-| 13 | `[Event]` 们在类注释之前；类注释在全部 `[Event]` 之后、类声明之前 |
-| 14 | 逻辑注释：复杂/关键/非常规处用 `//` 说「做什么」；属性/局部说明用 `/** */` 不用 `//` |
-| 15 | JS 桥接用 JSDoc，不用 ASDoc；`tools/jsfl` 另见 [`jsfl.md`](jsfl.md) |
+| 1 | `public`/`protected` classes, interfaces, constructors, methods, properties, and events → **complete ASDoc** |
+| 2 | `private` fields → `/** @private */` (optionally with a short note); full API doc not required |
+| 3 | Structure = main description + `@` tag block; main description ends before the first line-leading `@` (except `@private`, which may appear anywhere) |
+| 4 | Place doc comments directly above the declaration; never put `import` statements between a class comment and `class` |
+| 5 | First sentence is a complete summary; no `<p>` around the first paragraph; wrap subsequent paragraphs in `<p>...</p>` |
+| 6 | HTML must be well-formed XHTML pairs; use `<code>` for inline code; escape `<`, `>`, `@` as `&lt;`, `&gt;`, `&#64;` |
+| 7 | `@param` names and order must match the signature; document return values with `@return`; document thrown errors with `@throws` |
+| 8 | Cross-reference with `@see`, **not** `{@link}`; no HTML inside `@see`; never link private members |
+| 9 | Wrap `@example` code in `<listing version="3.0">`, **not** `<pre>` |
+| 10 | Include a short `@example` on simple utility/helper methods |
+| 11 | Document the getter completely; mark the matching setter with `/** @private */` only |
+| 12 | Events: comment above `[Event]` uses `@eventType Class.CONST`; constant uses `@eventType eventName` |
+| 13 | Place `[Event]` metadata blocks before the class comment; place the class comment after all `[Event]` tags and immediately before `class` |
+| 14 | Logic comments: use `//` on complex, critical, or non-obvious blocks to state what it does; use `/** */` (not `//`) for field/local descriptions |
+| 15 | Use JSDoc (not ASDoc) for JS bridge code; see [`jsfl.md`](jsfl.md) for `tools/jsfl` |
 
 ## NEVER
 
-- 强制堆「设计理念 N 条 / 原理 N 步 / 性能 N 点」空模板
-- 参照业务类名当规范（规范自洽）
-- 为凑章节给简单工具类灌水
-- 复述显而易见代码的 `//`
-- 公开文档 `@see`/主描述指向 private
-- `CORE_Shared` / `LIB_KyoLib` 的 `@see` 指向其它工程模块（独立 ASDoc 无法链接）
+- Force boilerplate templates ("N design principles / N steps / N performance notes")
+- Reference business class names as part of the spec itself (keep spec self-contained)
+- Pad simple utility classes with filler sections
+- Write `//` comments that merely restate obvious code
+- Reference `private` members from public descriptions or `@see`
+- Put cross-module `@see` targets in `CORE_Shared` or `LIB_KyoLib` (standalone ASDoc builds cannot resolve them)
 
-## 详略
+## Level of Detail
 
-- 复杂管理器：可多写主描述 + 示例
-- 算法类：写清 public API；private 实现可仅 `@private`
-- 简单工具：职责 + `@param`/`@return` 即可
+- Complex managers: richer main description + examples
+- Algorithm classes: clear public API docs; private internals may be `@private` only
+- Simple utilities: concise purpose + `@param`/`@return` is enough
 
 ---
 
-## 形态与标签序
+## Form and Tag Order
 
 ```actionscript
 /**
- * 第一句概括。
+ * Concise first-sentence summary.
  *
- * <p>第二段。</p>
+ * <p>Second paragraph.</p>
  *
- * @param name 说明。
- * @return 说明。
- * @throws ErrorType 说明。
+ * @param name Description.
+ * @return Description.
+ * @throws ErrorType Description.
  * @default value
  * @eventType ...
  * @example
@@ -66,49 +66,49 @@
  */
 ```
 
-建议标签序：`@param` → `@return` → `@throws` → `@default` → `@eventType` → `@example` → `@see` → `@author`/`@version`/`@since`
+Recommended tag order: `@param` → `@return` → `@throws` → `@default` → `@eventType` → `@example` → `@see` → `@author`/`@version`/`@since`
 
-| 标签 | 要点 |
-|------|------|
-| `@param name desc` | 名=签名；顺序=形参 |
-| `@return desc` | 不写类型名（签名已有） |
+| Tag | Notes |
+|-----|-------|
+| `@param name desc` | Name and order match signature |
+| `@return desc` | Omit the type name (already in signature) |
 | `@throws Type desc` | |
-| `@see ref [text]` | 见下表 |
-| `@default v` | 明确默认值时 |
-| `@example` + `<listing version="3.0">` | 简单方法要有 |
-| `@eventType` | Event 注释↔常量 |
-| `@private` | 排除文档 / private 字段 / setter |
-| `@inheritDoc` | 覆写/实现优先用 |
-| `@copy Class#member` | 非继承链复制 |
+| `@see ref [text]` | See table below |
+| `@default v` | When there is an explicit default value |
+| `@example` + `<listing version="3.0">` | Required for simple methods |
+| `@eventType` | Links `[Event]` doc ↔ constant |
+| `@private` | Exclude from docs / private fields / setters |
+| `@inheritDoc` | Preferred for overrides/implementations |
+| `@copy Class#member` | Copy docs outside an inheritance chain |
 
 ### `@see`
 
-| 写法 | 含义 |
-|------|------|
-| `@see #method()` | 同类方法（带 `()`） |
-| `@see #prop` | 同类属性 |
-| `@see OtherClass` | 同包类 |
-| `@see flash.events.Event` | 跨包全名 |
-| `@see flash.events.Event#type` | 他类属性 |
-| `@see flash.events.Event#clone()` | 他类方法 |
-| `@see http://... Label` | URL |
+| Syntax | Meaning |
+|--------|---------|
+| `@see #method()` | Method in same class (include `()`) |
+| `@see #prop` | Property in same class |
+| `@see OtherClass` | Class in same package |
+| `@see flash.events.Event` | Fully qualified class in another package |
+| `@see flash.events.Event#type` | Property on another class |
+| `@see flash.events.Event#clone()` | Method on another class |
+| `@see http://... Label` | External URL |
 
-**对外共享模块**（`CORE_Shared`、`LIB_KyoLib`）：`@see` **仅**可指向本模块内符号或 Flash/AIR 运行时 API；**禁止**链到其它工程模块（如 `SHELL_*` / `CORE_KernelLogic` / `CORE_Components`），独立生成 ASDoc 时无法解析。说明实现归属用正文叙述，勿用跨模块 `@see`。
+**Public shared modules** (`CORE_Shared`, `LIB_KyoLib`): `@see` may **only** point to symbols within the same module or Flash/AIR runtime APIs; **never** link to other project modules (such as `SHELL_*`, `CORE_KernelLogic`, `CORE_Components`), because standalone ASDoc builds cannot resolve them. Mention implementing modules in prose instead of cross-module `@see`.
 
 ---
 
-## 按成员（模式）
+## Member Patterns
 
 ```actionscript
-// ----- 事件 + 类 -----
+// ----- Event + Class -----
 /**
- * 加载完成时分派。
+ * Dispatched when loading finishes.
  * @eventType DemoLoader.LOAD_COMPLETE
  */
 [Event(name='loadComplete', type='flash.events.Event')]
 /**
- * 示例加载器。
- * <p>约束说明。</p>
+ * Example loader.
+ * <p>Constraint description.</p>
  * @example
  * <listing version="3.0">
  * var L:DemoLoader = new DemoLoader(3);
@@ -119,41 +119,41 @@
  */
 public class DemoLoader extends EventDispatcher {
 
-// ----- 事件常量 -----
+// ----- Event Constant -----
 /**
- * <code>loadComplete</code> 事件的 <code>type</code> 属性值。
+ * The <code>type</code> value for the <code>loadComplete</code> event.
  * @eventType loadComplete
  */
 public static const LOAD_COMPLETE:String = 'loadComplete';
 
-// ----- 属性 -----
+// ----- Property -----
 /**
- * 最近 URL。
+ * Most recent URL.
  * @default null
  */
 public var lastUrl:String = null;
 
-// ----- private 字段 -----
-/** @private 超时毫秒数 */
+// ----- Private Fields -----
+/** @private Timeout in milliseconds */
 private var _timeout:int;
 /** @private */
 private var _busy:Boolean;
 
-// ----- getter / setter -----
+// ----- Getter / Setter -----
 /**
- * 是否加载中。
- * @return <code>true</code> 表示忙。
+ * Whether a load is currently in progress.
+ * @return <code>true</code> if busy.
  * @default false
  */
 public function get busy():Boolean { return _busy; }
 /** @private */
 public function set busy(value:Boolean):void { _busy = value; }
 
-// ----- 简单方法 + 小 example -----
+// ----- Simple Method + Short Example -----
 /**
- * 格式化资源键。
- * @param id 编号 0–999。
- * @return 如 <code>res_007</code>。
+ * Formats a resource key.
+ * @param id Numeric ID from 0–999.
+ * @return Formatted key such as <code>res_007</code>.
  * @example
  * <listing version="3.0">
  * DemoLoader.formatKey(7); // 'res_007'
@@ -161,13 +161,13 @@ public function set busy(value:Boolean):void { _busy = value; }
  */
 public static function formatKey(id:int):String { /*...*/ }
 
-// ----- 复杂方法 -----
+// ----- Complex Method -----
 /**
- * 开始加载。
- * <p>缓存命中则直接完成；同时仅允许一个进行中加载。</p>
- * @param url 非空。
- * @throws ArgumentError url 无效。
- * @throws Error 已在加载中。
+ * Starts loading.
+ * <p>Completes synchronously on cache hit; only one active load is allowed at a time.</p>
+ * @param url Non-empty resource URL.
+ * @throws ArgumentError If url is invalid.
+ * @throws Error If already loading.
  * @see #busy
  * @example
  * <listing version="3.0">
@@ -175,41 +175,41 @@ public static function formatKey(id:int):String { /*...*/ }
  * </listing>
  */
 public function load(url:String):void {
-    // 缓存命中：同步完成
+    // Cache hit: complete synchronously
     if (_cache[url] != null) { /*...*/ }
 }
 
-// ----- 接口 -----
-/** 可释放资源。 @see SomeImpl */
+// ----- Interface -----
+/** Disposable resource. @see SomeImpl */
 public interface IDisposable {}
 
-// ----- 文件内辅助类 -----
-/** 请求槽。 @private */
+// ----- File-Private Helper Class -----
+/** Request slot. @private */
 class RequestSlot { /*...*/ }
 
-// ----- 覆写 -----
+// ----- Override -----
 /** @inheritDoc */
 override public function toString():String { return '[DemoLoader]'; }
 ```
 
-### 成员要点（压缩）
+### Member Summary
 
-| 成员 | 要点 |
-|------|------|
-| 类/接口 | 首句职责；接口 `@see` 实现类 |
-| 方法/构造 | `@param`/`@return`/`@throws`；简单→`@example`；复杂主描述按需 |
-| 属性 | 约束；明确默认→`@default` |
-| private 方法 | 一句或仅 `@private`；体用 `//` |
-| 隐藏的 public/protected | 标 `@private`（如 setter） |
+| Member | Key Points |
+|--------|------------|
+| Class / Interface | First-sentence responsibility; interfaces `@see` implementations |
+| Method / Constructor | `@param`/`@return`/`@throws`; simple → `@example`; complex → main prose as needed |
+| Property | Constraints; explicit default → `@default` |
+| Private method | One sentence or `@private` only; `//` inside body |
+| Hidden `public`/`protected` | Mark `@private` (e.g. setters) |
 
 ---
 
-## 逻辑注释
+## Logic Comments
 
 ```actionscript
-/** 重试上限 */
+/** Maximum retry count */
 var maxRetry:int = 3;
-// 仅缓存未命中走网络
+// Hit the network only on cache miss
 if (!_cache[url]) {
     fetchMerged(url);
 }
@@ -217,8 +217,8 @@ if (!_cache[url]) {
 
 ---
 
-## 批量补全
+## Batch Completion Workflow
 
-1. 处理 public/protected + private 字段 `/** @private */`
-2. 简单方法补 `@example`；复杂补 `@param`/`@return`/`@throws`/`@see`
-3. 报告一句即可（如「`X` 的 ASDoc 已补全」）
+1. Cover all `public`/`protected` APIs plus `/** @private */` on private fields
+2. Add `@example` on simple methods; add `@param`/`@return`/`@throws`/`@see` on complex ones
+3. Keep completion summaries to one sentence (e.g. "Completed ASDoc for `X`.")

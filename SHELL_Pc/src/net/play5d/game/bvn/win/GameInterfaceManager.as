@@ -47,6 +47,8 @@ import net.play5d.game.bvn.utils.URL;
 import net.play5d.game.bvn.win.ctrls.LANClientCtrl;
 import net.play5d.game.bvn.win.ctrls.LANGameCtrl;
 import net.play5d.game.bvn.win.ctrls.LANServerCtrl;
+import net.play5d.game.bvn.win.online.battle.OnlineClientCtrl;
+import net.play5d.game.bvn.win.online.ui.OnlineMenuState;
 import net.play5d.game.bvn.win.data.ExtendConfig;
 import net.play5d.game.bvn.win.input.InputManager;
 import net.play5d.kyo.air.utils.FileUtils;
@@ -136,6 +138,12 @@ public class GameInterfaceManager implements IGameInterface {
                 txt: 'MUSOU PLAY', cn: GetLang('menu.musou_play'), children: [
                     {txt: 'MUSOU ARCADE', cn: GetLang('menu.musou_arcade')}
                 ]
+            },
+
+            {
+                txt: 'ONLINE PLAY', cn: 'ONLINE 1v1', func: function ():void {
+                    MainGame.stageCtrl.goStage(new OnlineMenuState());
+                }
             },
 
             {
@@ -320,12 +328,11 @@ public class GameInterfaceManager implements IGameInterface {
         InputManager.I.joy_p1.onDevicesChanged   = onJoyChanged;
         InputManager.I.joy_p2.onDevicesChanged   = onJoyChanged;
 
-        if (LANServerCtrl.I.active || LANClientCtrl.I.active) {
+        if (LANServerCtrl.I.active || LANClientCtrl.I.active || OnlineClientCtrl.I.active) {
 
             /**
-             * 使用锁帧同步算法进行游戏操作同步
-             * 客户端采集操作数据，定时发给服务器，服务器定时更新服务端和客户端
-             * 服务端在同样的时间线采集操作数据，定时更新并发送到客户端
+             * Lockstep input routing shared by LAN and Online 1v1 modes.
+             * Offline modes remain completely unaffected when all multiplayer flags are false.
              */
 
             InputManager.I.key_menu.enabled = false;
@@ -339,11 +346,11 @@ public class GameInterfaceManager implements IGameInterface {
             InputManager.I.socket_input_p1.enabled = true;
             InputManager.I.socket_input_p2.enabled = true;
 
-            if (LANServerCtrl.I.active) {
+            if (LANServerCtrl.I.active || (OnlineClientCtrl.I.active && OnlineClientCtrl.I.localSlot == 1)) {
                 InputManager.I.socket_input_p1.setInputters([InputManager.I.key_p1, InputManager.I.joy_p1]);
             }
 
-            if (LANClientCtrl.I.active) {
+            if (LANClientCtrl.I.active || (OnlineClientCtrl.I.active && OnlineClientCtrl.I.localSlot == 2)) {
                 InputManager.I.key_p2.setConfig(GameData.I.config.key_p1);
                 InputManager.I.joy_p2.setConfig(_extendsConfig.joy1Config);
                 InputManager.I.socket_input_p2.setInputters([InputManager.I.key_p2, InputManager.I.joy_p2]);

@@ -34,23 +34,23 @@
 
 # Bleach vs Naruto <!-- omit in toc -->
 
-[简体中文](../README.md) | English | [日本語](README_ja.md) | [한국인](README_ko.md) | [Tiếng Việt](README_vi.md)
+[Root README](../README.md) | English | [日本語](README_ja.md) | [한국어](README_ko.md) | [Tiếng Việt](README_vi.md)
 
-**Bleach vs Naruto** is a new concept strategy fighting game developed by **剑jian** and its production team **5DPLAY Game Studio**.
+**Bleach vs Naruto** is a fan-made, new-concept strategy fighting game developed by **jian** and **5DPLAY Game Studio**.
 
-Here, you can challenge the limits of your own operation and reaction, or you can experience the pleasure of strategizing as the core decision-maker of the team.
+Here, you can challenge the limits of your execution and reaction speed, or experience the thrill of strategizing as the core tactician of your team.
 
-## Catalog <!-- omit in toc -->
+## Table of Contents <!-- omit in toc -->
 
 - [Project Status](#project-status)
 - [Download Binary Game](#download-binary-game)
 - [Changelog](#changelog)
-- [How to build from source](#how-to-build-from-source)
-- [Engineering Structure](#engineering-structure)
+- [How to Build from Source](#how-to-build-from-source)
+- [Project Structure](#project-structure)
 - [License](#license)
-- [Contribute](#contribute)
-- [Translate](#translate)
-- [Follow us](#follow-us)
+- [Contributing](#contributing)
+- [Translation](#translation)
+- [Follow Us](#follow-us)
 
 ## Project Status
 
@@ -58,59 +58,59 @@ Here, you can challenge the limits of your own operation and reaction, or you ca
 
 - [x] Windows
 - [ ] Windows on ARM
-- [ ] Mac OS
+- [ ] macOS
 - [ ] Linux
-- [ ] Harmony OS
+- [ ] HarmonyOS
 - [x] Android
 - [ ] iOS
 
-The current major version is 3.7, and we are working on updating it, but it is not yet ideal. If you have any issues, please report them in the issue tracker (or any other contact method that can reach our team).
+The current major version is 3.7, and we are actively working on updates, though it has not yet reached our final target. If you have any issues, please report them in the issue tracker (or via any other official team contact channel).
 
 > [!WARNING]
-> The project is currently in the **Alpha** state, and the development work will be directly controlled and pushed by the project leader for the time being. When the project development progress reaches the **Beta** stage, the development workflow will be transformed into the **Fork - Branch - Commit - Pull - Pull Request** mode.
+> The project is currently in the **Alpha** state, and development pushes are directly controlled by the project leader for the time being. Once the project reaches the **Beta** stage, the development workflow will transition to **Fork - Branch - Commit - Pull - Pull Request**.
 
 ## Download Binary Game
 
-If you only care about the binary files of this project and don't care how the game project is built, you should go to the official social media account of the game to get it. This page is only for developers.
+If you only want the playable binary files and do not care how the project is built, please obtain them from the game's official social media accounts. This page is intended for developers.
 
 ## Changelog
 
-For a detailed change log of this project, see the [CHANGELOG.md](CHANGELOG.md) file.
+For a detailed changelog of this project, see [CHANGELOG.md](CHANGELOG.md).
 
-## How to build from source
+## How to Build from Source
 
-To build this program from source, you should read the [HOW2BUILD.md](HOW2BUILD.md) file as a guide.
+To build this program from source, read [HOW2BUILD.md](HOW2BUILD.md) as a guide.
 
 If you are new to this project, we recommend using the `master` branch, as its features are generally more stable.
 
-## Engineering Structure
+## Project Structure
 
-- `BleachVsNaruto_FlashSrc` - Source files (extension: fla or xfl) of the required binary files (extension: swf)
-- `CORE_Components` - Game interactive components
-- `CORE_KernelLogic` - Game core logic
-- `CORE_Shared` - Game external public interface
-- `CORE_Utils` - A collection of common utilities for some games
-- `LIB_KyoLib` - Personal library written by game author **剑jian**
-- `LIB_Other` - Other libraries
-- `SHELL_Dev` - Functional shell for developers
+- `BleachVsNaruto_FlashSrc` - Source files (`.fla` or `.xfl`) for the required compiled binary assets (`.swf` / `.swc`)
+- `CORE_Components` - Interactive Animate components
+- `CORE_KernelLogic` - Core game logic
+- `CORE_Shared` - External public interfaces and shared contracts
+- `CORE_Utils` - Shared project utilities
+- `LIB_KyoLib` - Personal utility library written by **jian**
+- `LIB_Other` - Other third-party and auxiliary libraries
+- `SHELL_Dev` - Developer testing shell
 - `SHELL_Mob` - Functional shell running on mobile devices
 - `SHELL_Pc` - Functional shell running on PC
-- `shared` - Game Shared Resource Library
+- `shared` - Shared game assets and library outputs
 - `tools` - Engineering toolset
 
 ## License
 
-**Bleach vs Naruto** uses [GPL-3.0] as the engineering development license. You should know and fully understand the license content in advance:
+**Bleach vs Naruto** uses [GPL-3.0] as its development license. Please read and understand the terms in advance:
 
 - This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
-- This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
-- You should have received a copy of the GNU General Public License along with this program.  If not, see  <http://www.gnu.org/licenses> .
+- This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+- You should have received a copy of the GNU General Public License along with this program. If not, see <http://www.gnu.org/licenses>.
 
-## Contribute
+## Contributing
 
-**Bleach vs Naruto** Submissions and contributions from everyone are welcome.
+**Bleach vs Naruto** welcomes submissions and contributions from everyone.
 
-The entire 5DPLAY community should abide by the code of conduct followed by this project itself.
+The entire 5DPLAY community is expected to abide by the project's Code of Conduct.
 
 Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
 
@@ -120,7 +120,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <table>
   <tbody>
     <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4?s=100" width="100px;" alt="ライオンちゃん"/><br /><sub><b>ライオンちゃん</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4?s=100" width="100px;" alt="raionchanqwq"/><br /><sub><b>raionchanqwq</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
     </tr>
   </tbody>
 </table>
@@ -130,20 +130,20 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind are welcome!
 
-## Translate
+## Translation
 
-The establishment of the project is inseparable from the hard work of every member. In terms of international promotion, there are quite a few foreign players helping us with the localization process. I would like to sincerely thank these people for their efforts.
+Building this project relies on the hard work of every contributor. Many international players have also helped localize the game, and we sincerely appreciate their efforts.
 
-The following is a list of translators who contributed:
+Translator credits:
 
-- `简体中文` - 5DPLAY
+- `Simplified Chinese` - 5DPLAY
 - `English` - MeleeWaluigi, Waffles.7z
-- `日本語` - ライオンちゃん
+- `Japanese` - raionchanqwq
 
-## Follow us
+## Follow Us
 
-[![Twitter:5Dplay](https://img.shields.io/twitter/follow/5Dplay)](https://x.com/5DPLAY) [![BiliBili:死神VS火影吧](https://badgen.net/badge/BiliBili/死神VS火影吧/)](https://space.bilibili.com/1340107883)
+[![Twitter:5Dplay](https://img.shields.io/twitter/follow/5Dplay)](https://x.com/5DPLAY) [![BiliBili:5DPLAY](https://badgen.net/badge/BiliBili/5DPLAY/)](https://space.bilibili.com/1340107883)
 
 [GPL-3.0]: https://www.gnu.org/licenses/gpl-3.0.html

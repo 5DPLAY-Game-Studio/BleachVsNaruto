@@ -15,14 +15,15 @@
 <img src = "https://img.shields.io/github/v/tag/5DPLAY-Game-Studio/BleachVsNaruto" />
 <br />
 <strong>
-<a href = "https://bvn-sports.com/">官网</a> |
-<a href = "https://space.bilibili.com/1340107883">哔哩哔哩</a> |
-<a href = "https://www.douyin.com/user/MS4wLjABAAAAJ2UeSAz7T6qx7XSSL70IgfuMsZZaxOIvPIL3Zdvmk8rSAoBfNfngGx7Zy2jFSnYj">抖音</a> |
-<a href = "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=Mzg4ODE1MjgyNw==">微信公众号</a>
+<a href = "https://bvn-sports.com/">Website</a> |
+<a href = "https://space.bilibili.com/1340107883">BiliBili</a> |
+<a href = "https://www.douyin.com/user/MS4wLjABAAAAJ2UeSAz7T6qx7XSSL70IgfuMsZZaxOIvPIL3Zdvmk8rSAoBfNfngGx7Zy2jFSnYj">Douyin</a> |
+<a href = "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=Mzg4ODE1MjgyNw==">WeChat Official Account</a> |
+<a href = "https://x.com/5Dplay">X (Twitter)</a>
 </strong>
 </p>
 
-## ⭐ 星标历史 <!-- omit in toc -->
+## ⭐ Star History <!-- omit in toc -->
 
 <a href = "https://www.star-history.com/?repos=5DPLAY-Game-Studio%2FBleachVsNaruto%2C5DPLAY-Game-Studio%2FBleachVsNaruto_FlashSrc&type=date&legend=top-left">
  <picture>
@@ -32,87 +33,87 @@
  </picture>
 </a>
 
-# 死神vs火影 <!-- omit in toc -->
+# Bleach vs Naruto <!-- omit in toc -->
 
-简体中文 | [English](docs/README_en.md) | [日本語](docs/README_ja.md) | [한국인](docs/README_ko.md) | [Tiếng Việt](docs/README_vi.md)
+English | [English (docs)](docs/README_en.md) | [日本語](docs/README_ja.md) | [한국어](docs/README_ko.md) | [Tiếng Việt](docs/README_vi.md)
 
-**死神vs火影** 是一个由 **剑jian** 及其所属制作组 **5DPLAY Game Studio** 制作的同人新概念策略格斗游戏。
+**Bleach vs Naruto** is a fan-made, new-concept tactical fighting game created by **jian** and **5DPLAY Game Studio**.
 
-在这里，你可以挑战自己操作与反应的极限，也可以作为团队的核心决策这体验运筹帷幄的畅快。
+Here, you can push your execution and reaction speed to the limit, or take charge as your team's core tactician and enjoy outsmarting your opponent.
 
-## 目录 <!-- omit in toc -->
+## Table of Contents <!-- omit in toc -->
 
-- [工程状态](#工程状态)
-- [下载二进制游戏](#下载二进制游戏)
-- [更新日志](#更新日志)
-- [如何从源码构建](#如何从源码构建)
-- [工程结构](#工程结构)
-- [许可](#许可)
-- [贡献](#贡献)
-- [翻译](#翻译)
-- [关注我们](#关注我们)
+- [Project Status](#project-status)
+- [Download Binary Game](#download-binary-game)
+- [Changelog](#changelog)
+- [How to Build from Source](#how-to-build-from-source)
+- [Project Structure](#project-structure)
+- [License](#license)
+- [Contributing](#contributing)
+- [Translation](#translation)
+- [Follow Us](#follow-us)
 
-## 工程状态
+## Project Status
 
-**死神vs火影** 使用 ***ActionScript 3.0*** 脚本语言编写。当前支持平台情况如下：
+**Bleach vs Naruto** is written in ***ActionScript 3.0***. Platform support status:
 
 - [x] Windows
 - [ ] Windows on ARM
-- [ ] Mac OS
+- [ ] macOS
 - [ ] Linux
-- [ ] Harmony OS
+- [ ] HarmonyOS
 - [x] Android
 - [ ] iOS
 
-当前主版本 3.7，我们正在努力进行更新，但它目前仍未达到理想目标。如果您有任何问题，请在问题跟踪器（或任何一种可以联系到我们团队的联系方式）中进行报告。
+The current major version is 3.7. We are actively working on updates, though it has not yet reached our final target. If you encounter any issues, please report them via the issue tracker (or any of our official team contact channels).
 
 > [!WARNING]
-> 项目目前处于 **Alpha** 状态，开发工作将由项目负责人暂时直接控制推送。当项目开发进度达到 **Beta** 阶段时，开发工作流程将转变为 **Fork - Branch - Commit - Pull - Pull Request** 模式。
+> This project is currently in **Alpha**. Development pushes are temporarily managed directly by the project lead. Once the project reaches **Beta**, the workflow will transition to **Fork - Branch - Commit - Pull - Pull Request**.
 
-## 下载二进制游戏
+## Download Binary Game
 
-如果您只关心本工程的二进制文件，并不关心游戏工程是如何构建的，您应当前往游戏的官方社交媒体账号下进行获取，此页面仅适用于开发人员。
+If you only want the playable binary release and do not care about building the project from source, please download it from the game's official social media channels. This repository is intended for developers.
 
-## 更新日志
+## Changelog
 
-有关本工程的详细更新日志，请参阅 [CHANGELOG.md](docs/CHANGELOG.md) 文件。
+For a detailed history of changes, see [CHANGELOG.md](docs/CHANGELOG.md).
 
-## 如何从源码构建
+## How to Build from Source
 
-要想从源码构建本程序，您应该阅读 [HOW2BUILD.md](docs/HOW2BUILD.md) 文件作为参考依据。
+To compile the project from source, follow [HOW2BUILD.md](docs/HOW2BUILD.md).
 
-如果您是初次了解本工程，建议使用 `master` 分支，其功能通常会更为稳定。
+If you are new to this repository, we recommend starting with the `master` branch, which is generally more stable.
 
-## 工程结构
+## Project Structure
 
-- `BleachVsNaruto_FlashSrc` - 所需部分二进制文件（扩展名：swf）的源文件（扩展名：fla 或 xfl）
-- `CORE_Components` - 游戏可交互组件
-- `CORE_KernelLogic` - 游戏核心逻辑
-- `CORE_Shared` - 游戏对外公共接口
-- `CORE_Utils` - 游戏部分共用实用程序集
-- `LIB_KyoLib` - 游戏作者 **剑jian** 所写的个人类库
-- `LIB_Other` - 其他类库
-- `SHELL_Dev` - 针对于开发人员的功能外壳
-- `SHELL_Mob` - 运行于 移动设备 的功能外壳
-- `SHELL_Pc` - 运行于 PC 的功能外壳
-- `shared` - 游戏共享资源库
-- `tools` - 工程所用工具集
+- `BleachVsNaruto_FlashSrc` - Source files (`.fla` or `.xfl`) for required compiled binary assets (`.swf` / `.swc`)
+- `CORE_Components` - Interactive Animate components
+- `CORE_KernelLogic` - Core game logic
+- `CORE_Shared` - Public external interfaces and shared contracts
+- `CORE_Utils` - Shared project utilities
+- `LIB_KyoLib` - Personal utility library written by **jian**
+- `LIB_Other` - Third-party and auxiliary libraries
+- `SHELL_Dev` - Developer testing shell
+- `SHELL_Mob` - Mobile runtime shell
+- `SHELL_Pc` - PC runtime shell
+- `shared` - Shared game assets and library outputs
+- `tools` - Build, publish, and helper toolset
 
-## 许可
+## License
 
-**死神vs火影** 使用 [GPL-3.0] 作为工程开发许可，您应该提前了解并充分理解许可内容：
+**Bleach vs Naruto** is licensed under [GPL-3.0]. Please read and understand the terms before using or distributing the code:
 
-- 本程序是免费软件： 您可以根据自由软件基金会发布的 GNU 通用公共许可证条款充分分发/修改它，无论是许可证第 3 版，或者（依据您选择的）任何更高版本。
-- 本程序分发时希望它有用，但不提供任何保证，甚至没有适销性或适用于特定用途的默示担保。有关更多信息，请参阅 GNU 通用公共许可证。
-- 您应该已经收到了 GNU 通用公共许可证的副本以及此程序。如果没有，请参阅 <http://www.gnu.org/licenses> 。
+- This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+- This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+- You should have received a copy of the GNU General Public License along with this program. If not, see <http://www.gnu.org/licenses>.
 
-## 贡献
+## Contributing
 
-**死神vs火影** 欢迎来自任何人的提交与贡献。
+**Bleach vs Naruto** welcomes submissions and contributions from everyone.
 
-整个 5DPLAY 社区都应当遵守本项目自身遵循的行为准则。
+Everyone in the 5DPLAY community is expected to follow the project's Code of Conduct.
 
-感谢这些出色的人 ([颜文字键值](https://allcontributors.org/docs/en/emoji-key))：
+Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
@@ -120,7 +121,7 @@
 <table>
   <tbody>
     <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4?s=100" width="100px;" alt="ライオンちゃん"/><br /><sub><b>ライオンちゃん</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4?s=100" width="100px;" alt="raionchanqwq"/><br /><sub><b>raionchanqwq</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
     </tr>
   </tbody>
 </table>
@@ -130,20 +131,20 @@
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-本项目遵循 [all-contributors](https://github.com/all-contributors/all-contributors) 规范。欢迎任何形式的贡献！
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind are welcome!
 
-## 翻译
+## Translation
 
-工程的建立离不开每一位成员的辛勤付出，在推广国际化方面，有相当多的外国玩家在帮助我们进行本地化程序，在此真诚的感谢这些人员的付出。
+Building this project relies on the dedication of every contributor. Many international players have also helped localize the game, and we sincerely appreciate their efforts.
 
-以下是翻译人员贡献名单：
+Translator credits:
 
-- `简体中文` - 5DPLAY
+- `Simplified Chinese` - 5DPLAY
 - `English` - MeleeWaluigi, Waffles.7z
-- `日本語` - ライオンちゃん
+- `Japanese` - raionchanqwq
 
-## 关注我们
+## Follow Us
 
-[![Twitter:5Dplay](https://img.shields.io/twitter/follow/5Dplay)](https://x.com/5DPLAY) [![BiliBili:死神VS火影吧](https://badgen.net/badge/BiliBili/死神VS火影吧/)](https://space.bilibili.com/1340107883)
+[![Twitter:5Dplay](https://img.shields.io/twitter/follow/5Dplay)](https://x.com/5DPLAY) [![BiliBili:5DPLAY](https://badgen.net/badge/BiliBili/5DPLAY/)](https://space.bilibili.com/1340107883)
 
 [GPL-3.0]: https://www.gnu.org/licenses/gpl-3.0.html

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bleach vs Naruto Online — Setup &amp; Build Guide</title>
+  <meta name="description" content="Official English installation, build, and online multiplayer setup guide for Bleach vs Naruto (AS3 + NestJS Online 1v1 Expansion)." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131924;
+      --surface-2: #1a2232;
+      --border: #263248;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #f97316;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --code-bg: #0d121b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.12), transparent 45%),
+                  radial-gradient(circle at top left, rgba(56, 189, 248, 0.1), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      background: rgba(249, 115, 22, 0.12);
+      color: #fdba74;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent-2); }
+
+    section { padding: 32px 0; }
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.08rem; margin: 20px 0 8px; color: #f8fafc; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card-title { font-weight: 700; margin-bottom: 6px; font-size: 0.98rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--accent-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-title { font-weight: 700; font-size: 1rem; }
+    .step p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
+
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #dbeafe;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--accent-2); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface-2); color: #cbd5e1; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    code {
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+    }
+    .note {
+      border-left: 3px solid var(--accent);
+      background: rgba(249, 115, 22, 0.08);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      color: #fed7aa;
+      font-size: 0.9rem;
+      margin: 14px 0;
+    }
+    footer {
+      margin-top: 40px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">BLEACH <span>VS</span> NARUTO ONLINE</div>
+      <nav class="nav-links">
+        <a href="#requirements">Requirements</a>
+        <a href="#client-setup">Game Client Setup</a>
+        <a href="#server-setup">Online Server</a>
+        <a href="#controls">Controls</a>
+        <a href="https://github.com/QCuong-SW/BleachVsNaruto" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">v3.7 Alpha · Original AS3 + Online 1v1 Expansion</div>
+      <h1>Bleach vs Naruto Online</h1>
+      <p class="subtitle">
+        A centralized Online 1v1 multiplayer expansion built on top of the original ActionScript 3.0 fighting game —
+        preserving 100% of offline gameplay, characters, and combat mechanics.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#client-setup">Install &amp; Build Game</a>
+        <a class="btn btn-secondary" href="#server-setup">Run Online Backend</a>
+        <a class="btn btn-secondary" href="https://github.com/QCuong-SW/BleachVsNaruto" target="_blank" rel="noopener">View Repository</a>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">Original AS3 Gameplay</div>
+          <p>Built on the original AIR 51 / Flex 4.16.1 client. Offline Arcade, Team, Musou, and Training modes remain untouched.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Centralized 1v1 Online</div>
+          <p>Guest mode, public &amp; private password-protected rooms, ready checks, and server-relayed lockstep combat.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Minimalist Tech Stack</div>
+          <p>NestJS + TypeScript, standard RFC 6455 WebSockets, PostgreSQL (Prisma), Redis atomic Lua locks, and Docker Compose.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Open Source (GPL-3.0)</div>
+          <p>Full English documentation and developer guides so contributors worldwide can build and test with ease.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2>1. System Requirements</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Requirement</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Operating System</td>
+            <td>Windows 10 (1809+) or Windows 11, 64-bit</td>
+            <td>Game client build &amp; AIR desktop runtime</td>
+          </tr>
+          <tr>
+            <td>Flex / AIR SDK</td>
+            <td><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto_FlexSDK/releases/download/flex4.16.1-air51.0.1.1/flex4.16.1-air51.0.1.1.rar" target="_blank" rel="noopener"><code>flex4.16.1-air51.0.1.1</code></a></td>
+            <td>Required to compile AS3 libraries &amp; shells</td>
+          </tr>
+          <tr>
+            <td>Java Runtime</td>
+            <td>JDK 17 or JDK 21 (64-bit)</td>
+            <td>Runs Flex compiler &amp; VS Code AS3 extension</td>
+          </tr>
+          <tr>
+            <td>Adobe Animate</td>
+            <td>Adobe Animate 2021+ (for <code>publish.bat</code>)</td>
+            <td>Compiles open-source <code>.fla</code> / <code>.xfl</code> assets once</td>
+          </tr>
+          <tr>
+            <td>Code Editor (Optional)</td>
+            <td>VS Code + <a href="https://marketplace.visualstudio.com/items?itemName=bowlerhatllc.vscode-nextgenas" target="_blank" rel="noopener">AS3 &amp; MXML Extension Pack</a></td>
+            <td>Recommended minimalist IDE setup</td>
+          </tr>
+          <tr>
+            <td>Online Backend (Optional)</td>
+            <td>Node.js 22 LTS + Docker Desktop</td>
+            <td>Runs NestJS API/WebSocket server, PostgreSQL, and Redis</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="client-setup">
+      <h2>2. Game Client Installation &amp; Build</h2>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <span class="step-title">Clone Repository with Submodules</span>
+        </div>
+        <p>Include all required submodules (<code>LIB_Other</code>, <code>LIB_KyoLib</code>, and <code>BleachVsNaruto_FlashSrc</code>).</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre>git clone --recursive https://github.com/QCuong-SW/BleachVsNaruto.git
+cd BleachVsNaruto</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <span class="step-title">Install Flex/AIR SDK &amp; Set Environment Variables</span>
+        </div>
+        <p>
+          Download <a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto_FlexSDK/releases/download/flex4.16.1-air51.0.1.1/flex4.16.1-air51.0.1.1.rar" target="_blank" rel="noopener"><code>flex4.16.1-air51.0.1.1.rar</code></a>,
+          extract to <code>C:\sdk\flex4.16.1-air51.0.1.1</code>, and set <code>FLEX_HOME</code> (and <code>FLASH_HOME</code> for Adobe Animate):
+        </p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre>[Environment]::SetEnvironmentVariable("FLEX_HOME", "C:\sdk\flex4.16.1-air51.0.1.1", "User")
+[Environment]::SetEnvironmentVariable("FLASH_HOME", "C:\Program Files\Adobe\Adobe Animate 2021", "User")</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <span class="step-title">Overlay TagAssets &amp; Publish Flash Sources</span>
+        </div>
+        <p>
+          Download the matching tag from <a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto_TagAssets/tags" target="_blank" rel="noopener">BleachVsNaruto_TagAssets</a>
+          and extract its <code>shared/</code> folder into the repository root. Then publish the open-source Flash assets:
+        </p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre>tools\script\publish.bat</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <span class="step-title">Build &amp; Launch the Game</span>
+        </div>
+        <p>Compile all libraries and shells from the command line, or open the folder in VS Code and press <code>F5</code>.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre>tools\script\build.bat
+tools\script\debug.bat</pre>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>VS Code Setup Tip:</strong> Install the extension via <code>code --install-extension bowlerhatllc.vscode-nextgenas</code>
+        and set <code>"as3mxml.sdk.framework": "C:\\sdk\\flex4.16.1-air51.0.1.1"</code> in User Settings.
+      </div>
+    </section>
+
+    <section id="server-setup">
+      <h2>3. Online Multiplayer Server Setup (Local / Cloud)</h2>
+      <p style="color: var(--muted); margin-top: 0;">
+        Self-host the centralized NestJS backend (REST <code>/api/v1</code> + RFC 6455 WebSocket <code>/battle</code>) with Docker Compose:
+      </p>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <span class="step-title">Start PostgreSQL &amp; Redis</span>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre>cd server
+cp .env.example .env
+docker compose up -d</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <span class="step-title">Install Dependencies, Migrate Database &amp; Start Server</span>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre>npm ci
+npx prisma generate
+npx prisma migrate deploy
+npm run start:dev</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <span class="step-title">Verify Server Health</span>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre>curl http://localhost:3000/api/v1/health</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="controls">
+      <h2>4. Default Controls (Player 1)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Default Key</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Move</td><td><code>W</code> <code>A</code> <code>S</code> <code>D</code></td><td><code>S</code> holds Guard / Block</td></tr>
+          <tr><td>Normal Attack</td><td><code>J</code></td><td>Combo &amp; menu confirm</td></tr>
+          <tr><td>Jump</td><td><code>K</code></td><td>Double jump supported</td></tr>
+          <tr><td>Dash / Shunpo</td><td><code>L</code></td><td>Fast movement &amp; evasion</td></tr>
+          <tr><td>Special Skill</td><td><code>U</code></td><td>Directional variants (<code>W+U</code>, <code>S+U</code>)</td></tr>
+          <tr><td>Ultimate (Bisha)</td><td><code>I</code></td><td>Costs Qi bar (<code>W+I</code>, <code>S+I</code>)</td></tr>
+          <tr><td>Assister</td><td><code>O</code></td><td>Calls selected support character</td></tr>
+          <tr><td>Bankai / Transformation</td><td><code>J + K</code></td><td>Requires full Qi &amp; eligible fighter</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <div>Bleach vs Naruto Online · Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a></div>
+      <div>
+        <a href="https://github.com/QCuong-SW/BleachVsNaruto/blob/online-mode/docs/HOW2BUILD.md" target="_blank" rel="noopener">Full Build Guide</a> ·
+        <a href="https://github.com/QCuong-SW/BleachVsNaruto/blob/online-mode/docs/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pre = btn.parentElement.querySelector('pre');
+        if (!pre) return;
+        navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = prev; }, 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

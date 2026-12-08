@@ -1,62 +1,62 @@
-# 工程模块总览（AI）
+# Project Module Overview (AI)
 
-何时读：不确定改哪个顶层目录、或任务跨模块时。玩法细节定点见 [`map.md`](map.md)（仅 KernelLogic）。
-
----
-
-## 默认落点
-
-| 优先级 | 模块 | 何时进 |
-|--------|------|--------|
-| 1 | `CORE_KernelLogic` | 战斗/场景/UI 玩法/数据逻辑（约 90% 代码任务） |
-| 2 | `CORE_Shared` | 对外公开的静态方法 / 属性 / 接口（含版本与注入契约） |
-| 3 | `CORE_Utils` / `LIB_KyoLib` | 通用工具；后者为独立子模块库 |
-| — | `BleachVsNaruto_FlashSrc` | 美术/XFL；**代码任务默认避开** |
-| — | `CORE_Components` | Animate 组件库；约定见 [`components.md`](components.md)；常规玩法少碰 |
+When to read: unsure which top-level directory to modify, or working across multiple modules. For gameplay lookups inside `CORE_KernelLogic`, see [`map.md`](map.md).
 
 ---
 
-## 模块表
+## Default Landing Zones
 
-| 目录 | 角色 | 备注 |
-|------|------|------|
-| `CORE_KernelLogic` | 核心玩法逻辑 | 入口速查 → [`map.md`](map.md) |
-| `CORE_Shared` | 对外公开 API：接口、静态常量/属性、薄静态工具与跨壳数据形状 | 宜放：注入契约（`ISwfLib`/`IGameInput`/`IGameInterface`/`ILan*`）、版本、`Lan*` 消息码/工厂、跨壳 VO。**不含** Embed；UI SWF 的 `SwfLib` 在 Utils。勿放：DisplayList UI、壳会话控制器、非公开实现细节 |
-| `CORE_Utils` | 工程内公用工具 / `SwfLib` Embed | |
-| `LIB_KyoLib` | 通用显示/输入/加载等库 | git 子模块；首选 API → [`kyolib.md`](kyolib.md) |
-| `LIB_Other` | 其它第三方/附属库 | |
-| `CORE_Components` | Animate 可交互组件类 | 供 `component.xfl`；约定 → [`components.md`](components.md) |
-| `BleachVsNaruto_FlashSrc` | Flash/美术源 | 非代码主战场 |
-| `shared` | 共享 SWC 等构建产物/接口落点 | 与 Shared 编译相关 |
-| `SHELL_Dev` | 开发用壳 / Application | 本地跑、调试入口侧 |
-| `SHELL_Pc` | PC 发行壳 | |
-| `SHELL_Mob` | 移动端壳 | |
-| `tools` | 脚本与工具 | bat → [`bat_script.md`](bat_script.md)；jsfl → [`jsfl.md`](jsfl.md) |
-| `keysign` | 签名相关 | |
-| `docs` | 人读说明 | `CHANGELOG`、`HOW2BUILD`、其它语言 `README_*`；简体中文 `README.md` 仍在根目录 |
-| `out` | 构建输出 | 勿当源码改 |
-| `.idea` / `.vscode` | IDE 配置 | 含代码风格 `Project.xml` |
+| Priority | Module | When to Enter |
+|----------|--------|---------------|
+| 1 | `CORE_KernelLogic` | Combat, stages, UI gameplay, and data logic (~90% of coding tasks) |
+| 2 | `CORE_Shared` | Public static methods, properties, and interfaces (versioning and injection contracts) |
+| 3 | `CORE_Utils` / `LIB_KyoLib` | Shared utilities (`LIB_KyoLib` is a standalone git submodule) |
+| — | `BleachVsNaruto_FlashSrc` | Art / XFL sources; **avoid by default for code tasks** |
+| — | `CORE_Components` | Animate component library; see [`components.md`](components.md); rarely touched for normal gameplay |
 
 ---
 
-## 关系（极简）
+## Module Table
 
+| Directory | Role | Notes |
+|-----------|------|-------|
+| `CORE_KernelLogic` | Core gameplay logic | Entry map → [`map.md`](map.md) |
+| `CORE_Shared` | Public API: interfaces, static constants/props, thin static helpers, cross-shell data shapes | Good fit: injection contracts (`ISwfLib`, `IGameInput`, `IGameInterface`, `ILan*`), version, `Lan*` message codes/factories, cross-shell VOs. **No** `[Embed]` (UI SWF `SwfLib` lives in Utils). Never put DisplayList UI, shell session controllers, or internal-only helpers here |
+| `CORE_Utils` | Project-wide utilities / `SwfLib` embeds | |
+| `LIB_KyoLib` | Generic display, input, loading library | Git submodule; preferred APIs → [`kyolib.md`](kyolib.md) |
+| `LIB_Other` | Third-party / auxiliary libraries | Git submodule |
+| `CORE_Components` | Interactive Animate component classes | Used by `component.xfl`; rules → [`components.md`](components.md) |
+| `BleachVsNaruto_FlashSrc` | Flash / art sources | Git submodule; not primary code workspace |
+| `shared` | Shared SWCs, configs, and runtime assets | Tied to Shared builds & `sync.bat` |
+| `SHELL_Dev` | Developer shell / AIR application | Local testing and debugging entry point |
+| `SHELL_Pc` | PC release shell | Captive runtime Windows build |
+| `SHELL_Mob` | Mobile shell | Android APK build |
+| `tools` | Build and helper scripts | bat → [`bat_script.md`](bat_script.md); jsfl → [`jsfl.md`](jsfl.md) |
+| `keysign` | Code signing certificates | Used for release packaging |
+| `docs` | Human-readable docs | `CHANGELOG.md`, `HOW2BUILD.md`, localized `README_*.md`; main `README.md` is at repo root |
+| `out` | Build outputs | Generated artifacts — never edit as source |
+| `.idea` / `.vscode` | IDE configurations | Includes code style `Project.xml` and VS Code tasks |
+
+---
+
+## High-Level Relationship
+
+```text
+SHELL_* ──boots──► CORE_KernelLogic
+                         │
+            ┌────────────┼────────────┐
+            ▼            ▼            ▼
+      CORE_Shared   CORE_Utils   LIB_KyoLib
+            │
+            ▼
+      shared SWC ◄── BleachVsNaruto_FlashSrc (asset publishing)
 ```
-SHELL_* ──启动──► CORE_KernelLogic
-                      │
-          ┌───────────┼───────────┐
-          ▼           ▼           ▼
-    CORE_Shared   CORE_Utils   LIB_KyoLib
-          │
-          ▼
-    shared SWC ◄── BleachVsNaruto_FlashSrc（资源编译）
-```
 
 ---
 
-## NEVER（模块选择）
+## NEVER (Module Selection)
 
-- 常规功能优先改 `CORE_Components` 或长时间泡在 `BleachVsNaruto_FlashSrc`
-- 把 `out/` 当源码仓库改
-- 能在 KernelLogic 解决却先大改 `LIB_KyoLib`（除非确属库能力）
-- 往 `CORE_Shared` 塞 Embed、壳专属 UI/会话逻辑，或仅单模块使用的非公开实现
+- Edit `CORE_Components` first or linger in `BleachVsNaruto_FlashSrc` for standard gameplay features
+- Edit files inside `out/` as if they were source files
+- Heavily refactor `LIB_KyoLib` when the problem belongs in `CORE_KernelLogic`
+- Put `[Embed]` assets, shell-specific UI/session logic, or single-module internal helpers into `CORE_Shared`
