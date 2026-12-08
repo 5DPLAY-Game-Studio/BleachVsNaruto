@@ -48,6 +48,7 @@ import net.play5d.game.bvn.win.ctrls.LANClientCtrl;
 import net.play5d.game.bvn.win.ctrls.LANGameCtrl;
 import net.play5d.game.bvn.win.ctrls.LANServerCtrl;
 import net.play5d.game.bvn.win.online.battle.OnlineClientCtrl;
+import net.play5d.game.bvn.win.online.ui.OnlineMenuState;
 import net.play5d.game.bvn.win.data.ExtendConfig;
 import net.play5d.game.bvn.win.input.InputManager;
 import net.play5d.kyo.air.utils.FileUtils;
@@ -137,6 +138,12 @@ public class GameInterfaceManager implements IGameInterface {
                 txt: 'MUSOU PLAY', cn: GetLang('menu.musou_play'), children: [
                     {txt: 'MUSOU ARCADE', cn: GetLang('menu.musou_arcade')}
                 ]
+            },
+
+            {
+                txt: 'ONLINE PLAY', cn: 'ONLINE 1v1', func: function ():void {
+                    MainGame.stageCtrl.goStage(new OnlineMenuState());
+                }
             },
 
             {
