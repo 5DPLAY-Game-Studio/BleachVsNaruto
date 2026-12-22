@@ -38,10 +38,6 @@ import net.play5d.game.bvn.utils.GameLogger;
  */
 public class LockFrameClientLogic {
     /**
-     * 构造锁帧客户端逻辑。
-     */
-
-    /**
      * 是否参与渲染推进。
      * @default true
      */
@@ -49,24 +45,22 @@ public class LockFrameClientLogic {
 
     /** @private */
     private var _updateCache:Object = {};
-    /** @private */
-    private var _clientK:int;
-    /** @private */
-    private var _serverK:int;
-    /** @private */
+    /** @private 下一帧的编号。 */
     private var _clientFrame:int;
-    /** @private */
-    private var _serverFrame:int;
-    /** @private */
+    /** @private 已收到的输入区间的右边界，不包含该帧。 */
     private var _serverNextFrame:int;
     /** @private */
     private var _lastSendK:int;
     /** @private */
-    private var _delayTimer:int     = 0;
+    private var _delayTimer:int;
     /** @private */
-    private var _sendAnyWay:Boolean = false;
-    /** @private 准备包发送节流计数 */
-    private var _sendStartFrame:int = 0;
+    private var _retryFrame:int;
+    /** @private */
+    private var _lastInput:ByteArray;
+    /** @private */
+    private var _withHistory:Boolean;
+    /** @private 快照描述执行该帧输入前的状态。 */
+    private var _pendingSync:LanInputSyncSnapshot;
     /** @private */
     private var _link:ILanClientLockLink;
     /** @private 本机视角下的 P1（服务端侧）输入 */
@@ -84,6 +78,7 @@ public class LockFrameClientLogic {
         _link    = link;
         _inputP1 = inputP1;
         _inputP2 = inputP2;
+        reset();
     }
 
     /**
@@ -91,19 +86,22 @@ public class LockFrameClientLogic {
      */
     public function reset():void {
         _updateCache     = {};
-        _clientK         = 0;
-        _serverK         = 0;
         _clientFrame     = 0;
-        _serverFrame     = 0;
         _serverNextFrame = 0;
         _lastSendK       = 0;
-        _sendStartFrame  = 0;
+        _delayTimer      = getTimer();
+        _retryFrame      = 0;
+        _lastInput       = null;
+        _withHistory     = false;
+        _pendingSync     = null;
     }
 
     /**
      * 释放缓存引用。
      */
     public function dispose():void {
+        _pendingSync = null;
+        _lastInput   = null;
         _updateCache = {};
         _link        = null;
         _inputP1     = null;
@@ -116,27 +114,59 @@ public class LockFrameClientLogic {
      * @return 已识别时为 <code>true</code>。
      */
     public function receiveUpdate(msgArr:ByteArray):Boolean {
-        if (!msgArr) {
+        // 旧包 7 字节；扩展包追加回合号，非首组再附上前一组双方输入。
+        if (!enabled || !msgArr || (msgArr.length != 7 && msgArr.length != 8 && msgArr.length != 12)) {
             return false;
         }
 
         msgArr.position = 0;
-        var type:int    = msgArr.readByte();
-        if (type != LanMsgType.INPUT_UPDATE) {
+        if (msgArr.readByte() != LanMsgType.INPUT_UPDATE) {
             return false;
         }
 
-        _serverFrame = msgArr.readShort();
-        _serverK     = msgArr.readShort();
-        _clientK     = msgArr.readShort();
+        var frame:int       = LockFrameInputCache.expandFrame(msgArr.readUnsignedShort(), _clientFrame);
+        var serverK:int     = msgArr.readUnsignedShort();
+        var clientK:int     = msgArr.readUnsignedShort();
+        var gap:int         = LANUtils.LOCK_KEYFRAME;
+        var history:Boolean = msgArr.length != 7;
+        // 旧服务端等待时可能从关键帧之后的第 1 帧重新发包。
+        if (frame < 0 || serverK > 1023 || clientK > 1023 || frame > _clientFrame + gap + 1) {
+            return false;
+        }
+        if (_serverNextFrame > 0 && history != _withHistory) {
+            return false;
+        }
+        if (history) {
+            if (msgArr.readUnsignedByte() != GameCtrl.I.gameRunData.round || frame % gap != 0) {
+                return false;
+            }
+            if (msgArr.length != (frame == 0 ? 8 : 12)) {
+                return false;
+            }
+        }
 
-        _serverNextFrame = _serverFrame + LANUtils.LOCK_KEYFRAME;
-        cacheUpdate();
+        if (frame + gap <= _serverNextFrame) {
+            return true;
+        }
 
-        var delay:int = getTimer() - _delayTimer;
-        _link.updateDelay(delay);
-        _delayTimer = getTimer();
-        _sendAnyWay = true;
+        if (msgArr.length == 12) {
+            var prevServerK:int = msgArr.readUnsignedShort();
+            var prevClientK:int = msgArr.readUnsignedShort();
+            if (prevServerK > 1023 || prevClientK > 1023 || frame - gap > _serverNextFrame) {
+                return false;
+            }
+            if (frame > _serverNextFrame) {
+                LockFrameInputCache.fill(_updateCache, frame - gap, frame, prevServerK, prevClientK);
+            }
+        }
+
+        _withHistory     = history;
+        _serverNextFrame = frame + gap;
+        LockFrameInputCache.fill(_updateCache, frame, _serverNextFrame, serverK, clientK);
+
+        var now:int = getTimer();
+        _link.updateDelay(now - _delayTimer);
+        _delayTimer = now;
 
         return true;
     }
@@ -152,16 +182,27 @@ public class LockFrameClientLogic {
             return false;
         }
 
-        _updateCache = {};
-        _serverFrame = snap.frame;
+        if (!enabled || snap.round != GameCtrl.I.gameRunData.round) {
+            return true;
+        }
+
+        snap.frame = LockFrameInputCache.expandFrame(snap.frame, _clientFrame);
+        if (snap.frame < _clientFrame || snap.frame > _clientFrame + LANUtils.LOCK_KEYFRAME) {
+            return true;
+        }
+
+        // UDP 快照可能比同帧输入先到。等待客户端追到该帧，不清空尚未消费的输入。
+        _pendingSync = snap;
+
+        return true;
+    }
+
+    /** @private */
+    private function applySync():void {
+        var snap:LanInputSyncSnapshot = _pendingSync;
+        _pendingSync                 = null;
 
         try {
-            if (GameCtrl.I.gameRunData.round != snap.round) {
-                _link.syncError(true);
-
-                return true;
-            }
-
             GameCtrl.I.gameRunData.gameTime = snap.gameTime;
             LanInputSyncCodec.applyToFighters(
                     snap,
@@ -174,8 +215,6 @@ public class LockFrameClientLogic {
             GameLogger.error('net', String(e));
             _link.syncError(true);
         }
-
-        return true;
     }
 
     /**
@@ -187,63 +226,50 @@ public class LockFrameClientLogic {
             return true;
         }
 
-        if (_serverNextFrame == 0 && _serverFrame == 0) {
-            if (_sendStartFrame++ == 0) {
-                var byte:ByteArray = new ByteArray();
-                byte.writeByte(LanMsgType.INPUT_SEND);
-                byte.writeShort(0);
-                byte.writeShort(0);
-                _link.sendUDP(byte);
+        if (_clientFrame >= _serverNextFrame) {
+            if (_retryFrame == 0) {
+                if (!_lastInput) {
+                    sendCtrl(0);
+                }
+                else {
+                    _link.sendUDP(_lastInput);
+                }
             }
-            else if (_sendStartFrame > 5) {
-                _sendStartFrame = 0;
-            }
+            _retryFrame = (_retryFrame + 1) % LANUtils.LOCK_KEYFRAME;
 
             return false;
         }
 
-        if (_clientFrame < _serverNextFrame) {
-            _clientFrame++;
-            renderUpdate();
-            _inputP2.renderInput();
-
-            if (_clientFrame % 2 == 0) {
-                sendCtrl();
-            }
-
-            return true;
+        _retryFrame = 0;
+        if (_pendingSync && _pendingSync.frame == _clientFrame) {
+            applySync();
         }
-
-        return false;
-    }
-
-    /** @private */
-    private function sendCtrl():void {
-        var k:int = _inputP2.getSocketData();
-        if (_lastSendK == k && !_sendAnyWay) {
-            return;
-        }
-
-        _sendAnyWay = false;
-        _inputP2.resetInput();
-
-        var byte:ByteArray = new ByteArray();
-        byte.writeByte(LanMsgType.INPUT_SEND);
-        byte.writeShort(_clientFrame);
-        byte.writeShort(k);
-        _link.sendUDP(byte);
-
-        _lastSendK = k;
-    }
-
-    /** @private */
-    private function cacheUpdate():void {
-        LockFrameInputCache.fill(_updateCache, _serverFrame, _serverNextFrame, _serverK, _clientK);
-    }
-
-    /** @private */
-    private function renderUpdate():void {
         LockFrameInputCache.apply(_updateCache, _clientFrame, _inputP1, _inputP2);
+        _clientFrame++;
+        _inputP2.renderInput();
+        if (_clientFrame % 2 == 0) {
+            sendCtrl(_inputP2.getSocketData());
+            _inputP2.resetInput();
+        }
+
+        return true;
+    }
+
+    /** @private 每两帧发送一次进度。即使按键未变，服务端也需要确认帧号。 */
+    private function sendCtrl(keys:int):void {
+        var input:ByteArray = new ByteArray();
+        input.writeByte(LanMsgType.INPUT_SEND);
+        input.writeShort(_clientFrame);
+        input.writeShort(keys);
+
+        // 准备包声明支持输入历史。收到旧版 7 字节更新后，继续使用旧格式。
+        if (!_serverNextFrame || _withHistory) {
+            input.writeByte(GameCtrl.I.gameRunData.round);
+            input.writeShort(_lastSendK);
+        }
+        _lastSendK = keys;
+        _lastInput = input;
+        _link.sendUDP(input);
     }
 }
 }

@@ -73,14 +73,14 @@ public class LanInputSyncCodec {
      * 解码状态同步包。
      *
      * @param msgArr 完整载荷（含 type 首字节）。
-     * @return 快照；类型不符或为空时返回 null。
+     * @return 快照；类型或长度不符时返回 null。
      * @example
      * <listing version="3.0">
      * var snap:LanInputSyncSnapshot = LanInputSyncCodec.decode(bytes);
      * </listing>
      */
     public static function decode(msgArr:ByteArray):LanInputSyncSnapshot {
-        if (!msgArr) {
+        if (!msgArr || msgArr.length != 21) {
             return null;
         }
 
@@ -91,7 +91,7 @@ public class LanInputSyncCodec {
 
         var snap:LanInputSyncSnapshot = new LanInputSyncSnapshot();
         snap.frame    = msgArr.readShort();
-        snap.round    = msgArr.readByte();
+        snap.round    = msgArr.readUnsignedByte();
         snap.gameTime = msgArr.readByte();
 
         snap.p1hp = msgArr.readShort();
