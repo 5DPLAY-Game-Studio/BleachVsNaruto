@@ -20,6 +20,15 @@
         "doc",
         "translation"
       ]
+    },
+    {
+      "login": "1Ray0",
+      "name": "Ray1",
+      "avatar_url": "https://avatars.githubusercontent.com/u/187482510?v=4",
+      "profile": "https://github.com/1Ray0",
+      "contributions": [
+        "bug"
+      ]
     }
   ],
   "contributorsPerLine": 7,
