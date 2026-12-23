@@ -120,7 +120,8 @@
 <table>
   <tbody>
     <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4?s=100" width="100px;" alt="ライオンちゃん"/><br /><sub><b>ライオンちゃん</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4&size=100" width="100px" height="100px" alt="ライオンちゃん"/><br /><sub><b>ライオンちゃん</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/1Ray0"><img src="https://avatars.githubusercontent.com/u/187482510?v=4&size=100" width="100px" height="100px" alt="Ray1"/><br /><sub><b>Ray1</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/issues?q=author%3A1Ray0" title="Bug reports">🐛</a></td>
     </tr>
   </tbody>
 </table>
