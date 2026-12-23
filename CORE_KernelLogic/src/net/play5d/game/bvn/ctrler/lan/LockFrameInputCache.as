@@ -26,6 +26,12 @@ import net.play5d.game.bvn.interfaces.lan.ILanSocketInput;
  * @see LockFrameClientLogic
  */
 public class LockFrameInputCache {
+    /** @private 按本地进度展开线上 16 位帧号，跨过 32767 或回绕时仍能比较先后。 */
+    internal static function expandFrame(frame:int, reference:int):int {
+        var offset:int = frame - reference;
+
+        return reference + (offset << 16 >> 16);
+    }
 
     /**
      * 将一段帧区间写入缓存为 <code>[serverK, clientK]</code>。
@@ -67,6 +73,7 @@ public class LockFrameInputCache {
         if (cacheKeys) {
             inputP1.setSocketData(cacheKeys[0]);
             inputP2.setSocketData(cacheKeys[1]);
+            delete cache[frame];
         }
     }
 }
