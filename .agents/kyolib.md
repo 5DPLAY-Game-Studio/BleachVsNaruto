@@ -1,88 +1,88 @@
-# LIB_KyoLib 首选 API（AI）
+# LIB_KyoLib Preferred APIs (AI)
 
-何时读：在 `LIB_KyoLib` 新增/改工具、加载、延时、存档 IO、按钮工具，或不确定该用哪套类。包落点见下文；通用模块入口见 [`modules.md`](modules.md)。
+When to read: adding or editing utilities, loaders, delays, save IO, or button helpers in `LIB_KyoLib`, or choosing which class family to use. See [`modules.md`](modules.md) for top-level module boundaries.
 
 ---
 
 ## MUST
 
-| # | 域 | 首选 | 说明 |
-|---|----|------|------|
-| 1 | 文本/字节 HTTP | `KyoURLLoader` | GET/POST、二进制；**不要**用 `AJAX` 写新代码 |
-| 2 | 显示对象加载 | `KyoLoaderLite` | `load` / `loadLoader`；二进制可再委托 `KyoURLLoader` |
-| 3 | 游戏内延时 | `KyoTimeout` | 须先 `init`；帧同步（`setFrameTimeout` / 毫秒转帧） |
-| 4 | 广告/可暂停延时 | `KyoTimerUtils` | 真实 `Timer`；支持 `pauseAllTimer` / `resumeAllTimer` |
-| 5 | AIR 本地文件 | `net.play5d.kyo.air.utils.FileUtils` | **仅 AIR**（`kyo.air.*`）；壳存档读写 |
-| 6 | SharedObject 快照 | `net.play5d.kyo.storage.KyoSharedObject` | 简单 load/save |
-| 7 | 媒体容器播放 | `net.play5d.kyo.media.SuperPlayer` | ppt/页内播放器 |
+| # | Domain | Preferred API | Notes |
+|---|--------|---------------|-------|
+| 1 | Text/binary HTTP | `KyoURLLoader` | GET/POST, binary; **never** use `AJAX` in new code |
+| 2 | DisplayObject loading | `KyoLoaderLite` | `load` / `loadLoader`; binary loads may delegate to `KyoURLLoader` |
+| 3 | In-game delays | `KyoTimeout` | Requires `init` first; frame-synced (`setFrameTimeout` / ms-to-frame) |
+| 4 | Ad / pausable delays | `KyoTimerUtils` | Real `Timer`; supports `pauseAllTimer` / `resumeAllTimer` |
+| 5 | AIR local files | `net.play5d.kyo.air.utils.FileUtils` | **AIR-only** (`kyo.air.*`); shell save read/write |
+| 6 | SharedObject snapshots | `net.play5d.kyo.storage.KyoSharedObject` | Simple load/save |
+| 7 | Media container playback | `net.play5d.kyo.media.SuperPlayer` | Slide / in-page player |
 
 ## NEVER
 
-- 合并 `KyoTimeout` 与 `KyoTimerUtils`（时钟与暂停语义不同）
-- 合并 `KyoURLLoader` 与 `KyoLoaderLite`（URLLoader ≠ Display Loader）
-- 合并游戏 `BtnUtils` 与库 `KyoBtnUtils`（见下节）
-- 新代码依赖 `AJAX`、未标注用途的根包杂类
-- 在非 AIR 目标中引用 `net.play5d.kyo.air.*`（仅 AIR：`FileUtils` / `ProcessUtils` 等）
+- Merge `KyoTimeout` and `KyoTimerUtils` (different clock and pause semantics)
+- Merge `KyoURLLoader` and `KyoLoaderLite` (`URLLoader` ≠ display `Loader`)
+- Merge game `BtnUtils` and library `KyoBtnUtils` (see below)
+- Depend on `AJAX` or undocumented root-package miscellaneous classes in new code
+- Reference `net.play5d.kyo.air.*` from non-AIR targets (AIR-only: `FileUtils`, `ProcessUtils`, etc.)
 
 ---
 
-## 延时对照
+## Delay Comparison
 
 | | `KyoTimeout` | `KyoTimerUtils` |
 |--|--------------|-----------------|
-| 驱动 | `ENTER_FRAME` | `flash.utils.Timer` |
-| 典型 | 战斗/UI/关卡节奏 | Mob 广告 SDK、应用暂停需冻结 |
-| 本仓 | `MainGame`、`MusouUI`、`GameOverStage`、`LANClientCtrl` | `launch`、ads |
+| Driven by | `ENTER_FRAME` | `flash.utils.Timer` |
+| Typical use | Combat / UI / stage pacing | Mobile ad SDKs, timers that freeze when app pauses |
+| Used in repo | `MainGame`, `MusouUI`, `GameOverStage`, `LANClientCtrl` | `launch`, ads |
 
 ---
 
-## AIR 包
+## AIR Packages
 
-`net.play5d.kyo` 之后插入 `.air`，其后路径与原包一致，表示该树下类依赖 AIR API。
+Inserting `.air` right after `net.play5d.kyo` (keeping the rest of the package hierarchy intact) marks classes that depend on AIR APIs.
 
-| 类 | 包 |
-|----|-----|
+| Class | Package |
+|-------|---------|
 | `FileUtils` | `net.play5d.kyo.air.utils` |
 | `ProcessUtils` | `net.play5d.kyo.air.utils` |
-| `SocketClient` / `SocketServer` / `SocketEvent` | `net.play5d.kyo.air.socket`（定长头 TCP；异于非 AIR 的 `kyo.socket.KyoSocket`） |
+| `SocketClient` / `SocketServer` / `SocketEvent` | `net.play5d.kyo.air.socket` (length-prefixed TCP; distinct from non-AIR `kyo.socket.KyoSocket`) |
 
 ---
 
-## 按钮：评估结论 — **不要合并**
+## Buttons: Evaluation Verdict — **Do Not Merge**
 
 | | `net.play5d.game.bvn.utils.BtnUtils` | `net.play5d.kyo.utils.KyoBtnUtils` |
 |--|--------------------------------------|-----------------------------------|
-| 层 | 游戏内核 | KyoLib（壳 LAN UI） |
-| 能力 | 触控 + `SoundCtrl` 点击音 + 色变 | TweenLite 按下变暗/弹性；`initSampleBtn` |
-| 依赖 | `GameConfig` / `SoundCtrl` | Greensock |
+| Layer | Game Kernel | KyoLib (shell LAN UI) |
+| Features | Touch + `SoundCtrl` click SFX + color tint | TweenLite darken/bounce on press; `initSampleBtn` |
+| Dependencies | `GameConfig` / `SoundCtrl` | GreenSock |
 
-两套签名与依赖不同；并入会把游戏音效/触控拖进库，或让 LAN 失去 Tween 效果。**保持双轨**：玩法 UI → `BtnUtils`；Pc LAN 对话框 → `KyoBtnUtils`。
+Their signatures and dependencies differ; merging would pull game audio/touch into the library or strip Tween effects from LAN UI. **Keep both**: gameplay UI → `BtnUtils`; PC LAN dialogs → `KyoBtnUtils`.
 
 ---
 
-## 包落点（根包已归位）
+## Package Placement
 
-| 包 | 放什么 |
-|----|--------|
-| `kyo.air.*` | **仅 AIR**（如 `air.utils.FileUtils` / `ProcessUtils`） |
-| `kyo.loader` | URLoader / LoaderLite 等 |
-| `kyo.utils` | 跨运行时静态工具（非 AIR 专用） |
-| `kyo.storage` | SharedObject 相关 |
+| Package | Contents |
+|---------|----------|
+| `kyo.air.*` | **AIR-only** (e.g. `air.utils.FileUtils`, `ProcessUtils`) |
+| `kyo.loader` | `URLLoader`, `LoaderLite`, etc. |
+| `kyo.utils` | Cross-runtime static helpers (not AIR-specific) |
+| `kyo.storage` | `SharedObject` helpers |
 | `kyo.media` | `SuperPlayer` |
 | `kyo.cache` | `KyoCacheManager` |
-| `kyo.display.*` | 显示与 UI 组件 |
+| `kyo.display.*` | Display objects and UI components |
 
 ---
 
-## 速查
+## Quick Reference
 
 ```actionscript
-// 加载
+// Loading
 KyoURLLoader.load(url, onText);
 KyoLoaderLite.loadLoader(url, onLoader, onFail, onProg);
 
-// 延时
+// Delays
 KyoTimeout.init(root);
 KyoTimeout.setFrameTimeout(fn, frames);
-KyoTimerUtils.setTimeout(fn, ms); // 可 pauseAllTimer
+KyoTimerUtils.setTimeout(fn, ms); // supports pauseAllTimer
 ```

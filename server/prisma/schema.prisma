@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Guest {
+  id             String        @id @default(uuid()) @db.Uuid
+  displayName    String        @map("display_name") @db.VarChar(24)
+  guestTokenHash String        @unique @map("guest_token_hash") @db.Text
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  lastSeenAt     DateTime?     @map("last_seen_at") @db.Timestamptz(6)
+
+  matchPlayers   MatchPlayer[]
+
+  @@map("guests")
+}
+
+model Match {
+  id        String        @id @default(uuid()) @db.Uuid
+  roomCode  String        @map("room_code") @db.VarChar(12)
+  status    String        @db.VarChar(20)
+  winnerId  String?       @map("winner_id") @db.Uuid
+  startedAt DateTime?     @map("started_at") @db.Timestamptz(6)
+  endedAt   DateTime?     @map("ended_at") @db.Timestamptz(6)
+
+  players   MatchPlayer[]
+
+  @@index([startedAt(sort: Desc)], map: "idx_matches_started_at")
+  @@map("matches")
+}
+
+model MatchPlayer {
+  id          String  @id @default(uuid()) @db.Uuid
+  matchId     String  @map("match_id") @db.Uuid
+  guestId     String  @map("guest_id") @db.Uuid
+  characterId String  @map("character_id") @db.VarChar(64)
+  playerSlot  Int     @map("player_slot") @db.SmallInt
+  result      String? @db.VarChar(20)
+
+  match       Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  guest       Guest   @relation(fields: [guestId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, guestId])
+  @@unique([matchId, playerSlot])
+  @@index([guestId, matchId], map: "idx_match_players_guest")
+  @@map("match_players")
+}

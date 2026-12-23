@@ -1,0 +1,51 @@
+{
+  "title": "Bleach vs Naruto Online — Realtime Overview",
+  "uid": "bvn-online-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Active WebSocket Connections",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "bvn_active_ws_connections" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Active 1v1 Battles",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "bvn_active_battles" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Reconnect Successes",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "bvn_reconnect_success_total" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Matches Completed",
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "sum(bvn_matches_completed_total)" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Battle Tick Processing p95 (ms)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(bvn_battle_tick_processing_ms_bucket[5m])) by (le))" }]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Player RTT p95 (ms)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(bvn_player_rtt_ms_bucket[5m])) by (le))" }]
+    }
+  ]
+}

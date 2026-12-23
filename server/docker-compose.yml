@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bvn-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bvn
+      POSTGRES_PASSWORD: bvn_dev_password
+      POSTGRES_DB: bvn_online
+    ports:
+      - "5433:5432"
+    volumes:
+      - bvn_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bvn -d bvn_online"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: bvn-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - bvn_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bvn_postgres_data:
+  bvn_redis_data:

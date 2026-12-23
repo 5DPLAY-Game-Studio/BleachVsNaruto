@@ -1,53 +1,53 @@
-# BAT 脚本约定（AI）
+# BAT Script Conventions (AI)
 
-何时读：新建/改 `tools/script` 下 `.bat`、`lang/` 多语言资源、或 `func/` 共用子程序。源码落点见 [`modules.md`](modules.md)（`tools`）。Animate JSFL 侧见 [`jsfl.md`](jsfl.md)。
+When to read: creating or editing `.bat` files under `tools/script`, `lang/` localized text resources, or `func/` shared subroutines. See [`modules.md`](modules.md) (`tools`) for layout and [`jsfl.md`](jsfl.md) for Animate JSFL scripts.
 
 ---
 
 ## MUST
 
-| # | 规则 |
+| # | Rule |
 |---|------|
-| 1 | 主脚本：`tools/script/<name>.bat`；多语言：`tools/script/lang/<name>/<codepage>.bat`；共用子程序：`tools/script/func/`；PowerShell：`tools/script/ps/`；配置：`tools/script/conf/`；运行时日志/临时报告：`tools/script/log/` |
-| 2 | 主脚本与 `func/*.bat`：**GBK + CRLF**；中文注释详略得当（头：用途/用法/前置；段：短标题；子程序：一行职责） |
-| 3 | `lang/<cp>.bat` 按文件名编码读写：**437** ASCII；**932** cp932（Shift-JIS）；**936** GBK；**949** cp949。仅保留版权声明 + 文案标签，不加多余注释 |
-| 4 | 重复路径/开关/工具名抽成 `set "MY_VAR=..."`，之后用 `%MY_VAR%` / `!MY_VAR!`；列表用空格分隔一次定义（如 `SHELL_LIST`） |
-| 5 | 启动样板：`setlocal enabledelayedexpansion` → `BAT_HOME` → `FUNC_COMMON` → `call "!FUNC_COMMON!" INIT_LANG "%~n0"`（含 `&` 的路径须用延迟展开调用） |
-| 6 | 多语言输出、路径存在检查**必须**走 `func\common.bat`（`ECHO_LANG` / `EXIST`），禁止在主脚本再复制一份 |
-| 7 | `:EXIST` / 同类校验子程序：内部 `exit /b 1\|0`；调用方 `if errorlevel 1 goto END`（或子程序内 `exit /b 1`）。**禁止**在 `call` 出的子程序里 `goto END` 再 `exit /b`（无法结束主脚本） |
-| 8 | 结束码用 `exit /b`，不用 `exit`（避免 `call` 时杀掉父 cmd） |
-| 9 | 路径类赋值一律 `set "VAR=..."`；含空格路径全程加引号；`::` 注释避免 `<...>`（易被当成重定向） |
-| 10 | 新增/改 `ECHO_LANG` 标签时，同步改齐 `lang/<name>/` 下 **437/932/936/949**，并按各自编码保存 |
-| 11 | 优先可维护与检逻辑错误；发现共用模式可回写已改脚本并抽到 `func/` |
-| 12 | 仓库路径可能含空格与 `&`：对含 `&` 的路径用 `!VAR!` 调用/echo（`%VAR%` 在解析前展开会拆命令）。`publish.bat` 的根路径文件必须由 PowerShell 写成 **UTF-8 无 BOM**（`FLfile.read` 按 UTF-8 解码，GBK 会在第一个中文字节截成 `D:\` 并扫完整盘）。`ECHO_LANG` 经 `LANG_PARAM` + `pushd BAT_HOME` 相对调用 lang。asdoc.jar 会把 `sourcefile` 原样写入 XML，`&` 会导致解析失败；经 `func\asdoc_drive.bat` subst 到无 `&` 盘符再调用 |
-| 13 | `lang` 文案参数用 `!LANG_PARAM!`（由 `ECHO_LANG` 写入），**不要**再用 `%~2`（无引号展开遇 `&` 会截断） |
+| 1 | Main scripts: `tools/script/<name>.bat`; i18n strings: `tools/script/lang/<name>/<codepage>.bat`; shared subroutines: `tools/script/func/`; PowerShell helpers: `tools/script/ps/`; configs: `tools/script/conf/`; runtime logs/temp reports: `tools/script/log/` |
+| 2 | Main scripts and `func/*.bat`: **GBK + CRLF** (or ASCII-compatible English comments); keep comments clear and concise (header: purpose/usage/prerequisites; section: short title; subroutine: one-line responsibility) |
+| 3 | Read/write `lang/<cp>.bat` in the encoding matching its filename: **437** ASCII; **932** cp932 (Shift-JIS); **936** GBK; **949** cp949. Keep only the copyright header and message labels — no extra commentary |
+| 4 | Extract repeated paths, switches, and tool names into `set "MY_VAR=..."` and reference via `%MY_VAR%` / `!MY_VAR!`; define lists once, space-separated (e.g. `SHELL_LIST`) |
+| 5 | Startup boilerplate: `setlocal enabledelayedexpansion` → `BAT_HOME` → `FUNC_COMMON` → `call "!FUNC_COMMON!" INIT_LANG "%~n0"` (paths containing `&` require delayed expansion when called) |
+| 6 | Localized output and path existence checks **must** go through `func\common.bat` (`ECHO_LANG` / `EXIST`); never duplicate them inside a main script |
+| 7 | `:EXIST` and similar validation subroutines: use `exit /b 1\|0` internally; caller checks `if errorlevel 1 goto END` (or `exit /b 1` inside a subroutine). **Never** use `goto END` + `exit /b` inside a `call`ed subroutine (it cannot terminate the main script) |
+| 8 | Use `exit /b` instead of `exit` for return codes (so `call` does not kill the parent `cmd`) |
+| 9 | Always quote path assignments as `set "VAR=..."`; keep paths with spaces quoted everywhere; avoid `<...>` in `::` comments (cmd can parse them as redirection) |
+| 10 | When adding or editing an `ECHO_LANG` label, update all 4 files under `lang/<name>/` (**437/932/936/949**) and save each in its own codepage |
+| 11 | Prioritize maintainability and logic-error checking; factor shared patterns back into `func/` when spotted |
+| 12 | Repo paths may contain spaces and `&`: invoke/echo paths containing `&` via `!VAR!` (`%VAR%` expands before parsing and splits commands). `publish.bat` must write its root-path file via PowerShell as **UTF-8 without BOM** (`FLfile.read` decodes UTF-8; GBK truncates at the first non-ASCII byte to `D:\` and scans the whole drive). `ECHO_LANG` invokes `lang` relatively via `LANG_PARAM` + `pushd BAT_HOME`. `asdoc.jar` writes `sourcefile` verbatim into XML where `&` breaks parsing; map to a `&`-free drive via `func\asdoc_drive.bat` (`subst`) before running |
+| 13 | In `lang` templates, read parameters via `!LANG_PARAM!` (set by `ECHO_LANG`), **not** `%~2` (unquoted expansion truncates at `&`) |
 
 ## NEVER
 
-- 在主脚本内再实现 `INIT_LANG` / `ECHO_LANG` / `EXIST`
-- `lang` 资源用错误代码页保存，或往 `lang` 里堆说明性注释
-- `call :FOO` 内 `goto END` + `exit /b` 当作失败退出
-- 未加引号的 `set PATH=...` / `set FLASH_EXE=...`（空格路径会截断）
-- 用 Write 工具直接写含中文的 GBK bat（易变成 `?`）；应用脚本按目标编码 `encode` 写入
-- `lang` 里用 `%~2` 显示路径/参数（改用 `!LANG_PARAM!`）
+- Re-implement `INIT_LANG` / `ECHO_LANG` / `EXIST` inside a main script
+- Save `lang` files in the wrong codepage or clutter `lang` files with explanatory comments
+- Use `goto END` + `exit /b` inside `call :FOO` to abort the main script
+- Write unquoted `set PATH=...` / `set FLASH_EXE=...` (paths with spaces break)
+- Write non-ASCII encoded bat files directly without encoding to the target codepage
+- Use `%~2` in `lang` files to display paths/parameters (use `!LANG_PARAM!`)
 
 ---
 
-## 目录与职责
+## Directory Responsibilities
 
-| 路径 | 职责 |
-|------|------|
-| `tools/script/*.bat` | 业务脚本（build / publish / debug / sync 等） |
-| `tools/script/func/common.bat` | 共用：`INIT_LANG`、`ECHO_LANG`、`EXIST`（**无** `setlocal`，以便写回调用方变量） |
-| `tools/script/func/asdoc_drive.bat` | 路径含 `&` 时 `subst` 空闲盘符，供 asdoc.jar 使用（**无** `setlocal`） |
-| `tools/script/ps/*.ps1` | 由 bat 调用的 PowerShell 辅助脚本 |
-| `tools/script/conf/*` | 构建/工具共享配置（如 `sdk-external.xml`） |
-| `tools/script/log/*` | bat/JSFL 运行时临时报告（如 `_publish_*.txt`、`adb_devices.txt`）；不入库 |
-| `tools/script/lang/<name>/<cp>.bat` | 按标签 `goto` 的文案；`%1`=标签，`%~2`=参数 |
+| Path | Responsibility |
+|------|----------------|
+| `tools/script/*.bat` | Task scripts (`build`, `publish`, `debug`, `sync`, etc.) |
+| `tools/script/func/common.bat` | Shared helpers: `INIT_LANG`, `ECHO_LANG`, `EXIST` (**no** `setlocal`, so caller variables can be set) |
+| `tools/script/func/asdoc_drive.bat` | Uses `subst` to map an unused drive letter when the path contains `&`, for `asdoc.jar` (**no** `setlocal`) |
+| `tools/script/ps/*.ps1` | PowerShell helper scripts invoked by bat |
+| `tools/script/conf/*` | Shared build/tool configs (e.g. `sdk-external.xml`) |
+| `tools/script/log/*` | Runtime temporary reports from bat/JSFL (e.g. `_publish_*.txt`, `adb_devices.txt`); gitignored |
+| `tools/script/lang/<name>/<cp>.bat` | Label-dispatched messages; `%1` = label, `!LANG_PARAM!` = parameter |
 
 ---
 
-## 启动 / 调用速查
+## Startup & Call Quick Reference
 
 ```bat
 @echo off
@@ -68,7 +68,7 @@ exit /b 1
 ```
 
 ```bat
-:: func\common.bat 入口（已有，勿再复制到主脚本）
+:: func\common.bat entry (already exists; do not copy into main scripts)
 @echo off
 if "%~1"=="" exit /b 1
 call :%~1 "%~2" "%~3"
@@ -77,36 +77,36 @@ exit /b
 
 ---
 
-## 头注释骨架（主脚本）
+## Header Comment Skeleton (Main Script)
 
 ```bat
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 ::
 :: Copyright (C) 2021-2026, 5DPLAY Game Studio
-:: ... GPL 块 ...
+:: ... GPL block ...
 ::
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 ::
-:: 用途
-::   <一句话>
+:: Purpose
+::   <one sentence>
 ::
-:: 用法
+:: Usage
 ::   tools\script\<name>.bat [args]
 ::
-:: 前置条件
-::   - <环境变量 / 输入产物>
+:: Prerequisites
+::   - <env vars / input artifacts>
 ::
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 ```
 
 ---
 
-## 编码写入（AI）
+## Encodings (AI)
 
-| 目标 | 做法 |
-|------|------|
-| 主脚本 / `func` | 内容用 Unicode，落盘 `encode("gbk")`，换行 CRLF |
-| `lang/437.bat` | ASCII/`encode("ascii")` |
+| Target | How to Write |
+|--------|--------------|
+| Main scripts / `func` | Encode as `gbk` (ASCII subset works cleanly for English), CRLF line endings |
+| `lang/437.bat` | ASCII / `encode("ascii")` |
 | `lang/932.bat` | `encode("cp932")` |
 | `lang/936.bat` | `encode("gbk")` |
 | `lang/949.bat` | `encode("cp949")` |
