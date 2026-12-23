@@ -1,10 +1,10 @@
 {
   "files": [
     "README.md",
-    "README_en.md",
-    "README_ja.md",
-    "README_ko.md",
-    "README_vi.md"
+    "docs/README_en.md",
+    "docs/README_ja.md",
+    "docs/README_ko.md",
+    "docs/README_vi.md"
   ],
   "imageSize": 100,
   "commit": false,
