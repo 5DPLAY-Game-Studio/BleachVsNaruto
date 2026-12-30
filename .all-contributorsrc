@@ -20,6 +20,15 @@
         "doc",
         "translation"
       ]
+    },
+    {
+      "login": "TheGhostNameless",
+      "name": "Ghost_Nameless",
+      "avatar_url": "https://avatars.githubusercontent.com/u/242888819?v=4",
+      "profile": "https://github.com/TheGhostNameless",
+      "contributions": [
+        "translation"
+      ]
     }
   ],
   "contributorsPerLine": 7,
