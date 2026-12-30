@@ -66,7 +66,7 @@ Aquí podrás poner a prueba los límites de tu destreza y tus reflejos, o disfr
 
 La versión principal actual es la 3.7, y estamos trabajando en actualizarla, pero aún no es la ideal. Si tienes algún problema, por favor, reportalo en el sistema de seguimiento de incidencias (o a través de cualquier otro medio de contacto con el que puedas comunicarte con nuestro equipo).
 
-> [!ADVERTENCIA]
+> [!WARNING]
 > El proyecto se encuentra actualmente en la fase **Alfa**, y el trabajo de desarrollo será controlado e impulsado directamente por el líder del proyecto por el momento. Cuando el desarrollo del proyecto alcance la fase **Beta**, el flujo de trabajo de desarrollo pasará a seguir el modelo **Fork - Branch - Commit - Pull - Pull Request**.
 
 ## Descargar el juego en binario
@@ -120,7 +120,9 @@ Agradecemos a estas personas maravillosas ([tecla de emoji](https://allcontribut
 <table>
   <tbody>
     <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4?s=100" width="100px;" alt="ライオンちゃん"/><br /><sub><b>ライオンちゃん</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4&size=100" width="100px" height="100px" alt="ライオンちゃん"/><br /><sub><b>ライオンちゃん</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/1Ray0"><img src="https://avatars.githubusercontent.com/u/187482510?v=4&size=100" width="100px" height="100px" alt="Ray1"/><br /><sub><b>Ray1</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/issues?q=author%3A1Ray0" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/TheGhostNameless"><img src="https://avatars.githubusercontent.com/u/242888819?v=4&size=100" width="100px" height="100px" alt="Ghost_Nameless"/><br /><sub><b>Ghost_Nameless</b></sub></a><br /><a href="#translation-TheGhostNameless" title="Translation">🌍</a></td>
     </tr>
   </tbody>
 </table>
@@ -141,6 +143,7 @@ A continuación, se presenta una lista de los traductores que colaboraron:
 - `简体中文` - 5DPLAY
 - `English` - MeleeWaluigi, Waffles.7z
 - `日本語` - ライオンちゃん
+- `Español` - Ghost_Nameless
 
 ## Síguenos
 

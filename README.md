@@ -34,7 +34,7 @@
 
 # 死神vs火影 <!-- omit in toc -->
 
-简体中文 | [English](docs/README_en.md) | [日本語](docs/README_ja.md) | [한국인](docs/README_ko.md) | [Tiếng Việt](docs/README_vi.md)
+简体中文 | [English](docs/README_en.md) | [日本語](docs/README_ja.md) | [한국인](docs/README_ko.md) | [Tiếng Việt](docs/README_vi.md) | [Español](docs/README_es.md)
 
 **死神vs火影** 是一个由 **剑jian** 及其所属制作组 **5DPLAY Game Studio** 制作的同人新概念策略格斗游戏。
 
@@ -143,6 +143,7 @@
 - `简体中文` - 5DPLAY
 - `English` - MeleeWaluigi, Waffles.7z
 - `日本語` - ライオンちゃん
+- `Español` - Ghost_Nameless
 
 ## 关注我们
 

@@ -143,6 +143,7 @@ The following is a list of translators who contributed:
 - `简体中文` - 5DPLAY
 - `English` - MeleeWaluigi, Waffles.7z
 - `日本語` - ライオンちゃん
+- `Español` - Ghost_Nameless
 
 ## Follow us
 

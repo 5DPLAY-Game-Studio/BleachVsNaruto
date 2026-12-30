@@ -143,6 +143,7 @@
 - `简体中文` - 5DPLAY
 - `English` - MeleeWaluigi, Waffles.7z
 - `日本語` - ライオンちゃん
+- `Español` - Ghost_Nameless
 
 ## 우리를 따르세요
 
