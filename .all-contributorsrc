@@ -4,7 +4,8 @@
     "docs/README_en.md",
     "docs/README_ja.md",
     "docs/README_ko.md",
-    "docs/README_vi.md"
+    "docs/README_vi.md",
+    "docs/README_es.md"
   ],
   "imageSize": 100,
   "commit": false,
@@ -19,6 +20,15 @@
       "contributions": [
         "doc",
         "translation"
+      ]
+    },
+    {
+      "login": "1Ray0",
+      "name": "Ray1",
+      "avatar_url": "https://avatars.githubusercontent.com/u/187482510?v=4",
+      "profile": "https://github.com/1Ray0",
+      "contributions": [
+        "bug"
       ]
     },
     {

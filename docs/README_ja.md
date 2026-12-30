@@ -34,7 +34,7 @@
 
 # ブリーチ vs ナルト <!-- omit in toc -->
 
-[简体中文](../README.md) | [English](README_en.md) | 日本語 | [한국인](README_ko.md) | [Tiếng Việt](README_vi.md)
+[简体中文](../README.md) | [English](README_en.md) | 日本語 | [한국인](README_ko.md) | [Tiếng Việt](README_vi.md) | [Español](README_es.md)
 
 **ブリーチ vs ナルト** は、**剑jian** とその制作チーム **5DPLAY Game Studio** によって開発された新しいコンセプトの戦略格闘ゲームです。
 
@@ -121,6 +121,7 @@
   <tbody>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/raionchanqwq"><img src="https://avatars.githubusercontent.com/u/214450127?v=4&size=100" width="100px" height="100px" alt="ライオンちゃん"/><br /><sub><b>ライオンちゃん</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/commits?author=raionchanqwq" title="Documentation">📖</a> <a href="#translation-raionchanqwq" title="Translation">🌍</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/1Ray0"><img src="https://avatars.githubusercontent.com/u/187482510?v=4&size=100" width="100px" height="100px" alt="Ray1"/><br /><sub><b>Ray1</b></sub></a><br /><a href="https://github.com/5DPLAY-Game-Studio/BleachVsNaruto/issues?q=author%3A1Ray0" title="Bug reports">🐛</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/TheGhostNameless"><img src="https://avatars.githubusercontent.com/u/242888819?v=4&size=100" width="100px" height="100px" alt="Ghost_Nameless"/><br /><sub><b>Ghost_Nameless</b></sub></a><br /><a href="#translation-TheGhostNameless" title="Translation">🌍</a></td>
     </tr>
   </tbody>
